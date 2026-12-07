@@ -12,7 +12,7 @@ Free, student-made study material for an introductory **HTML, CSS and JavaScript
 </p>
 
 <p align="center">
-  <a href="https://zacharyfarbman.github.io/web-programming-principles/trainer/"><img src="docs/images/trainer.png" alt="The trainer's Forms &amp; Data tab: a unit tab bar, seven practice levels from multiple choice to a timed mock test, and progress by topic" width="820"></a>
+  <a href="https://zacharyfarbman.github.io/web-programming-principles/trainer/"><img src="docs/images/trainer-forms-data.png" alt="The trainer's Forms &amp; Data tab: a unit tab bar, seven practice levels from multiple choice to a timed mock test, and progress by topic" width="820"></a>
 </p>
 
 > [!NOTE]
@@ -64,7 +64,7 @@ Click a guide to read or download the PDF.
 | 6 | 🟫 **[AJAX & JSON](guides/06-ajax-json.pdf)** | Asynchronous code, **XMLHttpRequest** step by step, `onload` / `onerror` / `window.onload`, JSON vs XML, `JSON.stringify` / `JSON.parse` with `try…catch`, building the page from data, the Dog API and JSONPlaceholder examples, same-origin & CORS, fetch / SSE / WebSockets | 21 | 40 |
 
 <p align="center">
-  <img src="docs/images/guide-page.png" alt="A sample page from the JavaScript guide: a code block, a 'common trap' box and a self-test" width="560">
+  <img src="docs/images/guide-page-javascript.png" alt="A sample page from the JavaScript guide: a code block, a 'common trap' box and a self-test" width="560">
 </p>
 
 Every guide has:
