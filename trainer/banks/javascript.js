@@ -1,20 +1,27 @@
 /*
- * Question bank for the JavaScript Trainer (trainer/index.html).
+ * Question bank: the JavaScript unit (tab "JavaScript" in trainer/index.html).
  *
- * This file is plain data. To add or change questions, edit the arrays below:
+ * This file is plain data, registered with WPP.addBank(id, data). The arrays:
  *   topics   [key, label] pairs; every question's "topic" must be one of these keys
- *   mcq      Level 1, multiple choice
- *   trace    Level 2, predict the console output
- *   fill     Level 3, fill in the blanks (⟦0⟧, ⟦1⟧ … mark the blanks in "tpl")
- *   explain  Level 4, long-answer theory with marking points
- *   code     Level 5, hand-coding problems with automatic tests
- *   mock     Level 6, full 60-minute mock tests
+ *   mcq      Recognize: multiple choice
+ *   trace    Trace: predict the console output
+ *   fill     Complete: fill in the blanks (⟦0⟧, ⟦1⟧ … mark the blanks in "tpl")
+ *   explain  Explain: long-answer theory with marking points
+ *   code     Write: hand-coding problems with automatic tests
+ *   mock     Mock test: full timed mock tests
  *
- * The field-by-field format is documented in CONTRIBUTING.md ("Adding questions").
- * After editing, open the trainer and run  __selfTest()  in the browser console:
- * it checks every trace answer and runs every model answer against its tests.
+ * The field-by-field format is documented in CONTRIBUTING.md ("Question formats").
+ * After editing, open the trainer and run  __selfTest()  in the browser console.
  */
-window.BANK = {
+WPP.addBank("js", {
+  "tab": "JavaScript",
+  "short": "Syntax · DOM · events",
+  "title": "JavaScript: syntax, arrays of objects, DOM & events",
+  "blurb": "Variables, strings vs numbers, conditionals, loops, objects, arrays of objects, functions, scope, querySelector and events. Theory plus hand-coding.",
+  "format": [["Format", "Paper, pencil and eraser"], ["Time", "60 minutes"], ["Questions", "Theory + \u201cgiven a problem, code the solution in JavaScript\u201d"]],
+  "guides": [["01-html", "HTML"], ["02-css", "CSS"], ["03-javascript", "JavaScript"]],
+  "levels": { "trace": { "desc": "Read code like the test's theory questions do. Write exactly what the console shows, one line per console.log. This is where the strings-vs-numbers trap lives." } },
+  "recipes": { "code": [{ "title": "The problem-solving recipe (JS guide §15)", "steps": ["HTML with ids", "Write the function", "READ inputs", "CONVERT numbers", "CALCULATE / decide", "OUTPUT", "CLEAR inputs?", "addEventListener"] }] },
   "topics": [
     [
       "web",
@@ -4012,4 +4019,4 @@ window.BANK = {
       ]
     }
   ]
-};
+});
