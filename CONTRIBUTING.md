@@ -8,7 +8,7 @@ Thanks for helping. Fixing a typo, adding a question, or writing a whole new gui
 - [Adding trainer questions](#adding-trainer-questions)
 - [Question formats](#question-formats)
 - [Testing your questions](#testing-your-questions)
-- [Making a trainer for another unit](#making-a-trainer-for-another-unit)
+- [Adding a unit (a new tab)](#adding-a-unit-a-new-tab)
 - [Checklist before you open a pull request](#checklist-before-you-open-a-pull-request)
 
 ---
@@ -18,7 +18,7 @@ Thanks for helping. Fixing a typo, adding a question, or writing a whole new gui
 Found a mistake? Open an issue, or edit the file directly on GitHub and open a pull request.
 
 - For a guide, edit the **`.typ` source** in `guides/src/`, not the PDF, then rebuild the PDF (see below).
-- For the trainer, the questions live in `trainer/questions.js`.
+- For the trainer, the questions live in `trainer/banks/`, one file per unit tab (`javascript.js`, `forms-data.js`).
 
 ---
 
@@ -26,7 +26,7 @@ Found a mistake? Open an issue, or edit the file directly on GitHub and open a p
 
 ### 1. Create the source file
 
-Name it `NN-topic.typ` in `guides/src/`, using the next number: `04-forms.typ`, `05-dom.typ`, … The number sets the reading order, and the build script picks up every file that matches this pattern.
+Name it `NN-topic.typ` in `guides/src/`, using the next number: `07-storage.typ`, `08-…` The number sets the reading order, and the build script picks up every file that matches this pattern.
 
 Start from this skeleton:
 
@@ -118,17 +118,18 @@ The guides are written for someone revising under time pressure.
 
 ## Adding trainer questions
 
-The trainer has two parts:
+The trainer has one tab per unit. Each tab's questions live in their own bank file:
 
 | File | What's in it | Edit it when… |
 |---|---|---|
-| `trainer/questions.js` | All questions, as plain data (`window.BANK = { … }`) | You add, fix or remove questions |
-| `trainer/index.html` | The app: layout, styles, the code runner, grading | You change how the trainer behaves |
+| `trainer/banks/javascript.js` | The **JavaScript** tab's questions | You add, fix or remove JavaScript questions |
+| `trainer/banks/forms-data.js` | The **Forms & Data** tab's questions (forms, validation, AJAX & JSON) | You add, fix or remove those questions |
+| `trainer/index.html` | The app: tabs, layout, styles, the code runner, grading | You change how the trainer behaves |
 
-To add a question, copy an existing one of the same type in `questions.js`, give it a **new unique `id`**, and edit the fields. Each level shows its questions in file order.
+A bank is plain data passed to `WPP.addBank(id, { … })`. To add a question, copy an existing one of the same type in the same bank, give it a **new unique `id`**, and edit the fields. Each level shows its questions in file order.
 
 > [!IMPORTANT]
-> A question's progress is saved under its `id`. Never reuse or rename an `id`: changing it resets that question for everyone who has already done it.
+> A question's progress is saved under its `id`, and ids must be unique **across all banks** (the Forms & Data bank prefixes every id with `fd-`). Never reuse or rename an `id`: changing it resets that question for everyone who has already done it.
 
 Text fields marked *HTML* below can contain tags such as `<code>`, `<strong>`, `<em>` and `<samp>`. Write `<` as `&lt;` when you mean a literal angle bracket (e.g. `&lt;p&gt;`). Fields marked *code* are plain source code: no escaping is needed, and it is highlighted automatically.
 
@@ -148,7 +149,9 @@ Each question's `topic` must be one of these keys. Add a new `[key, label]` pair
 
 ## Question formats
 
-### Level 1: `mcq` (multiple choice)
+Any question may also have `"lang": "html"` or `"lang": "css"`. It switches the highlighting of its code (and, for `build`, which checker runs). The default is JavaScript.
+
+### `mcq` (multiple choice)
 
 ```js
 {
@@ -163,7 +166,7 @@ Each question's `topic` must be one of these keys. Add a new `[key, label]` pair
 }
 ```
 
-### Level 2: `trace` (predict the console)
+### `trace` (predict the console)
 
 ```js
 {
@@ -179,7 +182,12 @@ Each question's `topic` must be one of these keys. Add a new `[key, label]` pair
 
 Answers are compared line by line. The comparison ignores case and extra spaces, and accepts a line wrapped in quotes.
 
-### Level 3: `fill` (fill in the blanks)
+Two optional fields give a trace a page and a server:
+
+- `"html": "<input id=\"qty\" value=\"5\">"`: the page the code runs against. It's shown as "Given HTML".
+- `"xhr": { "https://api.example.com/data": { "body": "hi" } }`: answers the code's `XMLHttpRequest`s (format under [Simulated server](#simulated-server-xhr)). Replies arrive **after** the rest of the code has run, and so does `window.onload`, just like in a browser, so the expected `answer` must list the lines in that order.
+
+### `fill` (fill in the blanks)
 
 ```js
 {
@@ -197,7 +205,7 @@ Optional: `"distinct": [2, 3]` says blanks 2 and 3 must not have the same answer
 
 Blanks are written `⟦0⟧`, `⟦1⟧`, … (copy the brackets from an existing question). When checking, whitespace is ignored, `'` counts as `"`, and a trailing `;` is dropped. So list each genuinely different correct spelling, e.g. `["++", "= i + 1", "+= 1"]`.
 
-### Level 4: `explain` (long answer)
+### `explain` (long answer)
 
 ```js
 {
@@ -217,7 +225,49 @@ Blanks are written `⟦0⟧`, `⟦1⟧`, … (copy the brackets from an existing
 
 Each point is marked "spotted" when at least `min` of its `kw` patterns appear in the student's answer. The patterns are case-insensitive **regular expressions**, so `|` means "or". Spotting is only a suggestion: students tick and untick the points themselves, like a grader would.
 
-### Level 5: `code` (hand-coding with automatic tests)
+### `build` (HTML/CSS, checked in a real browser)
+
+The student writes an HTML form or a stylesheet. Their markup is rendered in an isolated shadow root and checked against the live DOM, so any correct answer passes, not just one spelling.
+
+```js
+{
+  "id": "fd-b-login",
+  "topic": ["form", "labels"],
+  "ref": "FORMS §10",
+  "level": "Warm-up",
+  "lang": "html",                      // "html": the student writes markup; "css": the student writes CSS for `given`
+  "title": "Login form",
+  "task": "<p>Write a form that…</p>", // HTML
+  "given": "<form>…</form>",           // css only: the page the CSS is applied to (shown as "Given HTML")
+  "starter": "",                       // optional: text pre-filled in the answer box
+  "hints": ["…"], "rubric": ["…"],
+  "model": "<form action=\"/login\" method=\"post\">…</form>",
+  "checks": [
+    { "t": "The form POSTs to /login", "q": "form[action=\"/login\"][method=\"post\" i]", "n": 1, "msg": "Expected …" },
+    { "t": "Every field has a label", "labels": true },
+    { "t": "An empty password is rejected", "valid": ["input[type=password i]", ""], "eq": false }
+  ]
+}
+```
+
+Every check has `t`, the line the student sees, and one of these keys:
+
+| Check | Passes when |
+|---|---|
+| `{ "q": "sel", "n": 1 }` / `"min": 2` | Exactly `n` (or at least `min`, default 1) elements match the selector. `msg` replaces the default failure text |
+| `{ "labels": true }` | Every form control has a `<label>`, either wrapping it or with `for` = its `id`. Use a selector instead of `true` to check only some controls |
+| `{ "names": true }` | Every control that submits data has a `name` (or pass a selector) |
+| `{ "group": "input[type=radio i]", "min": 3 }` | At least `min` matches, all sharing **one** `name`, each with its own non-empty, different `value` |
+| `{ "valid": ["sel", "value"], "eq": false }` | After typing `value` into the element, the browser's `checkValidity()` equals `eq`. Add `"checked": true` to tick a box instead of typing |
+| `{ "css": ["sel", "prop"], "eq": "220px" }` | Every match's **computed** `prop` equals `eq`. Use `"not"` instead of `"eq"` to forbid a value. Colours compute to `rgb(…)`, e.g. `navy` is `rgb(0, 0, 128)` |
+| `{ "src": "regex", "msg": "…" }` | The student's source matches the (case-insensitive) regular expression. Use sparingly, e.g. to require an attribute selector |
+
+> [!WARNING]
+> Browsers compile `pattern` attributes with the regex `v` flag, so a `-` inside `[...]` must be escaped (`[A-Za-z\-]`), or the pattern silently matches nothing. Test patterns with a `valid` check that should pass **and** one that should fail.
+
+The trainer also lints markup for common slips: `</input>`, a `for` with no matching `id`, radio buttons or checkboxes without a `value`, nested forms, a space before `[` in an attribute selector, and so on.
+
+### `code` (hand-coding with automatic tests)
 
 ```js
 {
@@ -260,9 +310,12 @@ Each point is marked "spotted" when at least `min` of its `kw` patterns appear i
 | Step | Does |
 |---|---|
 | `{ "set": "#id", "v": "text" }` | Types into a textbox |
-| `{ "choose": "#id", "v": "Option text" }` | Picks a dropdown option |
+| `{ "choose": "#id", "v": "value" }` | Picks the dropdown option with that `value` |
 | `{ "tick": "#id", "v": true }` | Ticks or unticks a checkbox |
-| `{ "click": "#id" }` | Clicks an element |
+| `{ "click": "#id" }` | Clicks an element, then delivers any server replies it caused |
+| `{ "type": "#id", "v": "text" }` | Types into a field **and** fires its `input` and `change` events (use it for "as you type" handlers) |
+| `{ "submit": "#form" }` | Submits the form the way the browser would: the built-in HTML5 validation runs first (unless the form has `novalidate`) and can block it; then the `submit` event fires. The form never actually leaves the page |
+| `{ "wait": true }` | Lets pending `setTimeout` / `setInterval` timers fire, then delivers server replies |
 | `{ "call": "fnName", "args": [1, 2], "ret": 3 }` | Calls an exported function. `ret` (optional) checks the returned number |
 | `{ "exp": [ …checks… ] }` | Checks the results (see below) |
 
@@ -281,11 +334,39 @@ Each point is marked "spotted" when at least `min` of its `kw` patterns appear i
 | `{ "logCount": ["7 x ", 10] }` | Exactly 10 console lines start with "7 x " |
 | `{ "path": "orders.2.shipped", "eq": true }` | An exported value equals `eq` (needs `exports`) |
 | `{ "none": ["employees", "name", "Tim"] }` | No object in the exported array has `name === "Tim"` |
+| `{ "submitted": "#form", "eq": true }` | The last `submit` step was (`true`) or wasn't (`false`) sent: not blocked by HTML5 validation, `return false` or `preventDefault()` |
+| `{ "valid": "#id", "eq": false }` | The element's `checkValidity()` equals `eq` |
+| `{ "cls": "#id", "name": "hidden", "eq": true }` | The element does (`true`) or doesn't (`false`) have the class |
+| `{ "attr": "#id", "name": "src", "eq": "…" }` | The attribute equals `eq`. Use `"has": "text"` (lowercase) for "contains" |
+| `{ "count": ["#list option", 4] }` | Exactly 4 elements match the selector |
+| `{ "req": "breeds/list/all", "n": 1 }` | An `XMLHttpRequest` was sent to a URL containing that text (exactly `n` times, if `n` is given) |
 
 > [!TIP]
-> Add at least one test with **different data** (a test-level `setup`), so a solution that hard-codes the expected output fails.
+> Add at least one test with **different data** (a test-level `setup` or `xhr`), so a solution that hard-codes the expected output fails.
 
-### Level 6: `mock` (timed mock tests)
+#### Simulated server (`xhr`)
+
+AJAX problems get a fake server. Put an `xhr` map on the problem (or on a single test, to override it):
+
+```js
+"xhr": {
+  "https://dog.ceo/api/breeds/list/all": { "body": { "status": "success", "message": { "beagle": [] } } },
+  "https://api.example.com/users/*":     { "status": 404, "body": "Not Found" },   // * matches anything
+  "https://api.example.com/down":        { "error": true }                          // network failure → onerror
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `body` | The reply. An object or array is sent as JSON text (so the student must `JSON.parse(this.responseText)`); a string is sent as is |
+| `status` | HTTP status, default `200`. A 404 or 500 still fires `onload`, as in a real browser |
+| `error` | `true` (or a message) fires `onerror` instead, as when offline or blocked by CORS |
+| `type` | The `Content-Type`, if the default (`application/json` or `text/plain`) is wrong |
+| `preview` | Optional text shown to the student in place of the full body (traces) |
+
+A URL with no route gets a 404. Replies are asynchronous: they arrive after the page's script and `window.onload` have run, and after each `click` / `submit` / `wait` step. `fetch()` isn't simulated, because the course teaches XHR; it fails with a note telling the student so.
+
+### `mock` (timed mock tests)
 
 ```js
 {
@@ -296,13 +377,13 @@ Each point is marked "spotted" when at least `min` of its `kw` patterns appear i
 }
 ```
 
-The total marks are added up automatically. Keep a mock at about 60 minutes of work, in the existing tests' proportions: roughly 16 theory marks and 24 coding marks.
+The total marks are added up automatically. Keep a mock at about 60 minutes of work, in the existing tests' proportions: roughly 16 theory marks and 24 coding marks. A coding item can be HTML or CSS (`"lang"`, plus `checks` and `given` as in `build`) instead of JavaScript `tests`. The mock ids (`"A"`, `"FD-A"`, …) must be unique across banks too.
 
 ---
 
 ## Testing your questions
 
-The trainer has a built-in checker. After editing `questions.js`:
+The trainer has a built-in checker that covers every bank. After editing one:
 
 1. Open `trainer/index.html` in your browser. Double-clicking it works.
 2. Open the developer console: right-click › **Inspect** › **Console**.
@@ -312,13 +393,13 @@ The trainer has a built-in checker. After editing `questions.js`:
    __selfTest()
    ```
 
-   It runs every **trace** question and compares the output with `answer`. It also runs every **model answer** (levels 5 and 6) against its own tests and the course-rule checks. A clean result looks like this:
+   It runs every **trace** question and compares the output with `answer`. It runs every **model answer** (build, write and mock coding) against its own tests or checks and the course-rule lint. It also checks the structure: unique ids, valid topics, 4 options per mcq, blank counts, marks that add up. A clean result looks like this:
 
    ```js
-   { runner: "fn", trace: [], code: [], lint: [] }
+   { runner: "fn", trace: [], code: [], lint: [], structure: [] }
    ```
 
-   Anything listed in `trace`, `code` or `lint` needs fixing.
+   Anything listed needs fixing.
 
 4. To test a wrong answer and see the feedback a student would get:
 
@@ -328,20 +409,49 @@ The trainer has a built-in checker. After editing `questions.js`:
 
 Then click through your new questions once in the trainer itself.
 
+To run the same check without opening a browser window, open `index.html?selftest`. The report is appended to the page as `<pre id="selftest">`, so a headless browser can dump it:
+
+```bash
+chromium --headless=new --virtual-time-budget=5000 --dump-dom "file://$PWD/trainer/index.html?selftest" | sed -n '/<pre id="selftest">/,/<\/pre>/p'
+```
+
 ---
 
-## Making a trainer for another unit
+## Adding a unit (a new tab)
 
-The trainer is a self-contained folder, so a new unit (a CSS trainer, say) can get its own copy:
+Each unit is one bank file, and each bank becomes one tab with its own levels, topics, guides, mock tests and progress.
 
-1. Copy `trainer/` to a new folder, e.g. `trainer-css/`.
-2. Replace the contents of its `questions.js` with your new topics and questions.
-3. In its `index.html`, change:
-   - `const KEY = "wpp-js-trainer:v1"` to a new key (e.g. `"wpp-css-trainer:v1"`), so the two trainers' progress doesn't mix
-   - the `<title>`, the brand text in the side rail, and the home-page wording
-4. Link it from the README.
+1. Create `trainer/banks/your-unit.js`:
 
-Coding questions (level 5) run JavaScript, so a CSS-only trainer would mostly use levels 1–4.
+   ```js
+   WPP.addBank("storage", {
+     tab: "Storage",                         // the tab's label
+     short: "localStorage · sessions",       // the small line under the label
+     title: "Web storage & sessions",        // the tab's home-page heading
+     blurb: "What this unit covers…",
+     format: [["Time", "60 minutes"], ["Questions", "Theory + code"]],   // the "Test format" box
+     guides: [["07-storage", "Storage"]],    // PDFs in guides/, shown as links
+     levels: { trace: { desc: "Override a level's description for this unit" } },  // optional
+     recipes: { code: [{ title: "…", steps: ["…"] }] },                             // optional step-by-step boxes per level
+     topics: [["ls", "localStorage"], …],
+     mcq: [], trace: [], fill: [], explain: [], build: [], code: [], mock: []
+   });
+   ```
+
+   A level with no questions is left out of that tab's path.
+
+2. In `trainer/index.html`, load it after the others and add its id to the tab order:
+
+   ```html
+   <script src="banks/your-unit.js"></script>
+   ```
+
+   ```js
+   window.WPP = { banks: {}, order: ["js", "forms", "storage"], … }
+   ```
+
+3. Prefix every id in the new bank (e.g. `st-`), so it can't clash with another bank.
+4. Run `__selfTest()`, then add the unit to the README's trainer table.
 
 ---
 
@@ -350,5 +460,5 @@ Coding questions (level 5) run JavaScript, so a CSS-only trainer would mostly us
 - [ ] Guide edits are in the `.typ` source **and** the rebuilt PDF is committed
 - [ ] New guide: named `NN-topic.typ`, with a self-test after every section, and added to the README table
 - [ ] New questions: unique `id`s, valid `topic` keys, `ref` points at the right guide section
-- [ ] `__selfTest()` returns empty `trace`, `code` and `lint` lists
+- [ ] `__selfTest()` returns empty `trace`, `code`, `lint` and `structure` lists
 - [ ] Spelling and code style match the course (`const`/`let`, `===`, template strings)

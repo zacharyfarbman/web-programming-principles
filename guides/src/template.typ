@@ -13,14 +13,25 @@
 #let sans = ("Avenir Next", "Helvetica Neue", "Helvetica")
 #let serif = ("Charter", "Georgia", "Libertinus Serif")
 
-#let c-html = rgb("#d9480f")
-#let c-css = rgb("#1c4fd6")
-#let c-js = rgb("#a16207")
-#let c-key = rgb("#2563eb")
-#let c-trap = rgb("#dc2626")
-#let c-tip = rgb("#15803d")
-#let c-mem = rgb("#7c3aed")
-#let c-code-bg = rgb("#f6f8fa")
+// Palette: Sanzo Wada, "A Dictionary of Color Combinations", combination 290:
+//   Lincoln Green #555832 · Vistoris Lake #6d4145 · Pale Lemon Yellow #ffefae · Cobalt Green #96d1aa
+// Banners and headings need white text on them, so the two dark colours carry the accents;
+// Cobalt Green is deepened for text, and Pale Lemon Yellow tints boxes and code.
+#let wada-lincoln = rgb("#555832")
+#let wada-lake = rgb("#6d4145")
+#let wada-lemon = rgb("#ffefae")
+#let wada-cobalt = rgb("#96d1aa")
+#let c-cobalt-deep = rgb("#3e7552")   // Cobalt Green, deepened for text and banners
+#let c-ochre = rgb("#8a7424")         // Pale Lemon Yellow, deepened for text
+
+#let c-html = wada-lake
+#let c-css = c-cobalt-deep
+#let c-js = wada-lincoln
+#let c-key = wada-lincoln
+#let c-trap = wada-lake
+#let c-tip = c-cobalt-deep
+#let c-mem = c-ochre
+#let c-code-bg = rgb("#fcfaf0")
 
 #let lang-info = (
   html: ("HTML", c-html),
@@ -90,7 +101,7 @@
   stroke: 1pt + c-mem.lighten(55%),
   radius: 6pt,
   inset: (x: 13pt, y: 11pt),
-  fill: rgb("#faf7ff"),
+  fill: wada-lemon.lighten(72%),
   above: 16pt,
   below: 16pt,
 )[

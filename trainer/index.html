@@ -3,37 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JavaScript Trainer · Web Programming Principles</title>
-<meta name="description" content="Free practice for the JavaScript unit of Web Programming Principles: multiple choice, code tracing, fill-in-the-blanks, explain questions, auto-tested coding problems and timed mock tests.">
+<title>Trainer · Web Programming Principles</title>
+<meta name="description" content="Free practice for Web Programming Principles, one tab per unit (JavaScript; Forms, validation, AJAX & JSON): multiple choice, code tracing, fill-in-the-blanks, explain questions, HTML/CSS build checks, auto-tested coding problems and timed mock tests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>/* Layout idea: an exam booklet. Left rail = table of contents (the six levels), main column = one question
-   "sheet" at a time. Answer areas are ruled exercise-book paper with a red margin line; HB-pencil yellow
-   is the single accent, used as a highlighter on level numbers and progress. */
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23555832'/%3E%3Crect x='6' y='8' width='20' height='6' rx='1.5' fill='%23ffefae'/%3E%3Crect x='6' y='18' width='13' height='6' rx='1.5' fill='%2396d1aa'/%3E%3Ccircle cx='23.5' cy='21' r='3' fill='%236d4145'/%3E%3C/svg%3E">
+<style>/* Layout idea: an exam booklet. Top bar = one tab per unit (like the DSA trainer). Left rail = that unit's
+   levels, main column = one question "sheet" at a time. Answer areas are ruled exercise-book paper with a
+   margin line.
+   Palette: Sanzo Wada, "A Dictionary of Color Combinations", combination 290:
+     Lincoln Green #555832 · Vistoris Lake #6d4145 · Pale Lemon Yellow #ffefae · Cobalt Green #96d1aa
+   Light mode is Pale Lemon Yellow paper with Lincoln Green ink; dark mode is a Lincoln Green desk with Pale
+   Lemon Yellow ink. Cobalt Green is the single highlighter accent; Vistoris Lake marks links, misses and the
+   margin line. */
 :root {
-  --paper: #f3f6fa;
-  --sheet: #ffffff;
-  --ink: #1b2230;
-  --muted: #566176;
-  --rule: #d3dff0;
-  --margin: #e59aa8;
-  --pencil: #f5c518;
-  --pencil-ink: #2b2200;
-  --blue: #2a56c6;
-  --ok: #17784a;
-  --ok-bg: #e6f4ec;
-  --bad: #b42318;
-  --bad-bg: #fbe9e7;
-  --warn: #8a5a00;
-  --warn-bg: #fff4d6;
-  --line: #dfe5ee;
-  --code-bg: #f6f8fb;
-  --tok-k: #7b2fb5;
-  --tok-s: #1f7a3f;
-  --tok-n: #b4430a;
-  --tok-c: #7a8494;
-  --tok-t: #1d5fb8;
+  --lincoln: #555832;
+  --lake: #6d4145;
+  --lemon: #ffefae;
+  --cobalt: #96d1aa;
+
+  --paper: #faf4dc;
+  --sheet: #fffdf4;
+  --ink: #2a2c16;
+  --muted: #64664a;
+  --rule: #e9e1bf;
+  --margin: #c99ba0;
+  --pencil: #96d1aa;
+  --pencil-ink: #1d2a17;
+  --blue: #6d4145;
+  --ok: #555832;
+  --ok-bg: #eceed2;
+  --bad: #8c3f47;
+  --bad-bg: #f6e4e3;
+  --warn: #7d6618;
+  --warn-bg: #ffefae;
+  --line: #e4dcba;
+  --code-bg: #fbf7e6;
+  --tok-k: #6d4145;
+  --tok-s: #2f6b44;
+  --tok-n: #8a5a12;
+  --tok-c: #8b8c72;
+  --tok-t: #555832;
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -42,18 +53,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #12151b; --sheet: #1a1f28; --ink: #e7eaf0; --muted: #a2abbb; --rule: #2a3343; --margin: #8c4553;
-    --pencil: #f2c230; --pencil-ink: #241c00; --blue: #8fb0ff; --ok: #5ccf8f; --ok-bg: #12301f; --bad: #ff8a7a;
-    --bad-bg: #3a1a17; --warn: #f3c969; --warn-bg: #33290f; --line: #2a3140; --code-bg: #151a22;
-    --tok-k: #d29bff; --tok-s: #7fd89a; --tok-n: #ffb27a; --tok-c: #7d8799; --tok-t: #8fb8ff;
+    --paper: #17180d; --sheet: #212314; --ink: #ffefae; --muted: #bab58f; --rule: #33351f; --margin: #8e5a60;
+    --pencil: #96d1aa; --pencil-ink: #17200f; --blue: #e2adb3; --ok: #b9be6e; --ok-bg: #2b2e17; --bad: #e79aa1;
+    --bad-bg: #3a2124; --warn: #f2d77c; --warn-bg: #35301a; --line: #35371f; --code-bg: #1b1c0f;
+    --tok-k: #e2adb3; --tok-s: #96d1aa; --tok-n: #ffd27f; --tok-c: #8a8c6c; --tok-t: #d3d99a;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #12151b; --sheet: #1a1f28; --ink: #e7eaf0; --muted: #a2abbb; --rule: #2a3343; --margin: #8c4553;
-  --pencil: #f2c230; --pencil-ink: #241c00; --blue: #8fb0ff; --ok: #5ccf8f; --ok-bg: #12301f; --bad: #ff8a7a;
-  --bad-bg: #3a1a17; --warn: #f3c969; --warn-bg: #33290f; --line: #2a3140; --code-bg: #151a22;
-  --tok-k: #d29bff; --tok-s: #7fd89a; --tok-n: #ffb27a; --tok-c: #7d8799; --tok-t: #8fb8ff;
+  --paper: #17180d; --sheet: #212314; --ink: #ffefae; --muted: #bab58f; --rule: #33351f; --margin: #8e5a60;
+  --pencil: #96d1aa; --pencil-ink: #17200f; --blue: #e2adb3; --ok: #b9be6e; --ok-bg: #2b2e17; --bad: #e79aa1;
+  --bad-bg: #3a2124; --warn: #f2d77c; --warn-bg: #35301a; --line: #35371f; --code-bg: #1b1c0f;
+  --tok-k: #e2adb3; --tok-s: #96d1aa; --tok-n: #ffd27f; --tok-c: #8a8c6c; --tok-t: #d3d99a;
   color-scheme: dark;
 }
 
@@ -69,14 +80,34 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-/* ---------- app frame */
-.app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
-.app > div { min-width: 0; }
-.rail { border-right: 1px solid var(--line); background: var(--sheet); padding: 20px 14px 28px; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
-.brand { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; text-decoration: none; color: inherit; }
-.brand .course { font: 600 12px/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); }
-.brand .name { font: 700 30px/1 var(--display); text-transform: uppercase; }
+/* ---------- top bar: one tab per unit */
+.topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--sheet) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topbar-in { display: flex; align-items: stretch; gap: 18px; padding: 0 clamp(12px, 2.5vw, 28px); min-height: 60px; }
+.brand { display: flex; flex-direction: column; justify-content: center; gap: 2px; text-decoration: none; color: inherit; white-space: nowrap; padding: 6px 0; }
+.brand .course { font: 600 10.5px/1 var(--mono); letter-spacing: 0.1em; color: var(--muted); }
+.brand .name { font: 700 26px/1 var(--display); text-transform: uppercase; }
 .brand .name span { background: linear-gradient(transparent 55%, var(--pencil) 55%, var(--pencil) 92%, transparent 92%); padding: 0 2px; }
+.tabs { display: flex; gap: 2px; align-items: stretch; overflow-x: auto; scrollbar-width: thin; flex: 1; }
+.tab { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 14px 0; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; min-width: 0; }
+.tab .tl { font: 700 17px/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; }
+.tab .ts { font: 500 11px/1 var(--body); color: var(--muted); opacity: 0.85; }
+.tab .tm { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; margin-bottom: 7px; }
+.tab .tm i { display: block; height: 100%; background: var(--ok); }
+.tab:hover { color: var(--ink); }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--pencil); }
+.tool { display: flex; align-items: center; gap: 6px; }
+.iconbtn { border: 1px solid var(--line); background: transparent; border-radius: 999px; width: 34px; height: 34px; cursor: pointer; display: grid; place-items: center; color: var(--muted); }
+.iconbtn:hover { color: var(--ink); border-color: var(--muted); }
+
+/* ---------- frame: level rail + main column */
+.app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: calc(100vh - 61px); }
+.app.no-rail { grid-template-columns: minmax(0, 1fr); }
+.app.no-rail .rail { display: none; }
+.app > div { min-width: 0; }
+.rail { border-right: 1px solid var(--line); background: var(--sheet); padding: 18px 12px 24px; position: sticky; top: 61px; height: calc(100vh - 61px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.rail .rail-h { padding: 0 8px; display: flex; flex-direction: column; gap: 2px; }
+.rail .rail-h .k { font: 600 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rail .rail-h .t { font: 700 24px/1 var(--display); text-transform: uppercase; }
 .toc { display: flex; flex-direction: column; gap: 2px; }
 .toc a { display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; align-items: center; padding: 8px; border-radius: var(--radius); text-decoration: none; color: inherit; }
 .toc a:hover { background: var(--paper); }
@@ -86,21 +117,22 @@ button { font: inherit; color: inherit; }
 .toc .t { font-weight: 600; font-size: 15px; line-height: 1.2; }
 .toc .meter { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .toc .meter i { display: block; height: 100%; background: var(--pencil); }
-.rail .facts { margin-top: auto; font-size: 13px; color: var(--muted); padding: 0 8px; display: flex; flex-direction: column; gap: 4px; }
+.rail .facts { margin-top: auto; font-size: 13px; color: var(--muted); padding: 0 8px; display: flex; flex-direction: column; gap: 5px; }
 .rail .facts b { color: var(--ink); font-weight: 600; }
 
 main { padding: 28px clamp(16px, 4vw, 48px) 80px; min-width: 0; }
 .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 
-.topbar { display: none; }
-@media (max-width: 860px) {
+.levelbar { display: none; }
+@media (max-width: 900px) {
   .app { grid-template-columns: minmax(0, 1fr); }
   .rail { display: none; }
-  .topbar { display: flex; position: sticky; top: 0; z-index: 5; background: var(--sheet); border-bottom: 1px solid var(--line); padding: 10px 16px; gap: 12px; align-items: center; overflow-x: auto; }
-  .topbar .brand .name { font-size: 22px; white-space: nowrap; }
-  .topbar nav { display: flex; gap: 4px; }
-  .topbar nav a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); }
-  .topbar nav a[aria-current="page"] { color: var(--pencil-ink); background: var(--pencil); border-color: var(--pencil); }
+  .levelbar { display: flex; gap: 4px; overflow-x: auto; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--sheet); }
+  .levelbar a { white-space: nowrap; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 13.5px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); }
+  .levelbar a[aria-current="page"] { color: var(--pencil-ink); background: var(--pencil); border-color: var(--pencil); }
+  .brand .course { display: none; }
+  .brand .name { font-size: 21px; }
+  .tab .ts { display: none; }
   main { padding-top: 18px; }
 }
 
@@ -128,7 +160,7 @@ select, input[type="text"].plain { font: inherit; font-size: 14px; color: var(--
 .dots button[aria-current="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 
 /* ---------- question sheet */
-.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 0 var(--line), 0 10px 30px -22px rgba(20, 30, 60, 0.35); }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 0 var(--line), 0 10px 30px -22px rgba(40, 42, 20, 0.35); }
 .q-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
 .chip { font: 600 12px/1 var(--body); padding: 5px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--muted); }
 .chip.ref { font-family: var(--mono); font-weight: 500; }
@@ -286,7 +318,7 @@ details.recipe summary { cursor: pointer; padding: 10px 14px; font-weight: 600; 
 .exam-card dt { color: var(--muted); }
 .exam-card dd { margin: 0; font-weight: 600; }
 
-.path { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--sheet); }
+.path { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--sheet); }
 @media (max-width: 1100px) { .path { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .path { grid-template-columns: 1fr; } }
 .step { padding: 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; position: relative; }
@@ -299,7 +331,7 @@ details.recipe summary { cursor: pointer; padding: 10px 14px; font-weight: 600; 
 .step .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; display: flex; }
 .step .bar i { display: block; height: 100%; }
 .step .bar .r { background: var(--ok); }
-.step .bar .a { background: var(--pencil); }
+.step .bar .a { background: var(--warn); }
 .step .bar .w { background: var(--bad); }
 .step .cnt { font: 500 12.5px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
 .step .book { position: static; align-self: flex-start; font-size: 10.5px; padding: 4px 6px; }
@@ -323,6 +355,27 @@ details.recipe summary { cursor: pointer; padding: 10px 14px; font-weight: 600; 
 .howto h3 { font-size: 20px; text-transform: uppercase; margin-bottom: 6px; }
 .howto p { margin: 0; color: var(--muted); }
 
+/* ---------- unit tiles (home), guide links, browser preview of forms */
+.exams { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.examtile { border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; position: relative; }
+.examtile:hover { border-color: var(--ink); }
+.examtile .et { font: 700 34px/0.95 var(--display); text-transform: uppercase; }
+.examtile .es { font-size: 15px; font-weight: 600; }
+.examtile .ed { font-size: 14px; color: var(--muted); line-height: 1.45; flex: 1; }
+.examtile .cnt { font: 500 12.5px/1 var(--mono); color: var(--muted); }
+.examtile .stamp { position: absolute; right: 14px; top: 14px; font: 700 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pencil-ink); background: var(--pencil); padding: 4px 6px; border-radius: 3px; }
+.examtile .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; display: flex; }
+.examtile .bar i { display: block; height: 100%; }
+.examtile .bar .r { background: var(--ok); } .examtile .bar .a { background: var(--warn); } .examtile .bar .w { background: var(--bad); }
+.hero .kicker { font: 600 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.guides-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-link { display: inline-flex; gap: 8px; align-items: center; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 5px 12px 5px 5px; font-weight: 600; font-size: 14px; }
+.guide-link:hover { border-color: var(--ink); }
+.guide-link .gn { font: 700 12px/22px var(--mono); width: 22px; text-align: center; border-radius: 50%; background: var(--pencil); color: var(--pencil-ink); }
+.consolebox .ln.n { color: var(--muted); font-style: italic; }
+.consolebox .ln.n::before { content: "⇄ "; }
+.markup-host { min-height: 60px; }
+
 /* ---------- mock */
 .mock-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (max-width: 760px) { .mock-pick { grid-template-columns: 1fr; } }
@@ -331,8 +384,8 @@ details.recipe summary { cursor: pointer; padding: 10px 14px; font-weight: 600; 
 .cover .rows { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14.5px; }
 .cover .rows dt { color: var(--muted); }
 .cover .rows dd { margin: 0; font-weight: 600; }
-.timer { position: sticky; top: 0; z-index: 4; display: flex; gap: 14px; align-items: center; justify-content: space-between; background: var(--ink); color: var(--sheet); padding: 10px 16px; border-radius: 0 0 8px 8px; margin-top: -28px; }
-@media (max-width: 860px) { .timer { top: 52px; margin-top: -18px; } }
+.timer { position: sticky; top: 61px; z-index: 4; display: flex; gap: 14px; align-items: center; justify-content: space-between; background: var(--ink); color: var(--sheet); padding: 10px 16px; border-radius: 0 0 8px 8px; margin-top: -28px; }
+@media (max-width: 900px) { .timer { top: 61px; margin-top: -18px; } }
 .timer .clock { font: 700 30px/1 var(--mono); font-variant-numeric: tabular-nums; }
 .timer .clock.low { color: var(--pencil); }
 .timer .btn { border-color: var(--sheet); color: var(--sheet); background: transparent; }
@@ -350,45 +403,70 @@ details.recipe summary { cursor: pointer; padding: 10px 14px; font-weight: 600; 
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="rail">
-    <a class="brand" href="#home"><span class="course">WEB PROGRAMMING PRINCIPLES</span><span class="name"><span>JS</span> Trainer</span></a>
-    <nav class="toc" id="app-toc" aria-label="Levels"></nav>
-    <div class="facts"><a href="../#study-guides">← Study guides (PDF)</a><span><b>Paper</b> · pencil &amp; eraser</span><span><b>60 min</b> · theory + hand-coding</span></div>
-  </aside>
-  <div>
-    <div class="topbar"><a class="brand" href="#home"><span class="name"><span>JS</span> Trainer</span></a><nav id="app-topnav" aria-label="Levels"></nav></div>
-    <main id="app-main"></main>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/"><span class="course">WEB PROGRAMMING PRINCIPLES</span><span class="name"><span>WPP</span> Trainer</span></a>
+    <nav class="tabs" id="app-tabs" aria-label="Units"></nav>
+    <div class="tool"><button class="iconbtn" id="app-theme" type="button" aria-label="Toggle light or dark mode">☾</button></div>
   </div>
+</header>
+<div id="app-levelbar" class="levelbar"></div>
+<div class="app" id="app-frame">
+  <aside class="rail" id="app-rail"></aside>
+  <div><main id="app-main"><noscript>This trainer needs JavaScript.</noscript></main></div>
 </div>
 <div id="app-test-root" class="test-root" aria-hidden="true"></div>
-<script src="questions.js"></script>
+<script>
+/* Bank registry. Each file in banks/ calls WPP.addBank(id, data); WPP.order sets the tab order. */
+window.WPP = {
+  banks: {},
+  order: ["js", "forms"],
+  addBank(id, data) { this.banks[id] = Object.assign({ id, topics: [], mcq: [], trace: [], fill: [], explain: [], build: [], code: [], mock: [] }, data); },
+};
+</script>
+<script src="banks/javascript.js"></script>
+<script src="banks/forms-data.js"></script>
 <script>"use strict";
-/* global __BANK__ */
-const BANK = window.BANK;
-if (!BANK) throw new Error("questions.js did not load. Keep it in the same folder as index.html.");
-const TOPIC = Object.fromEntries(BANK.topics);
-const TOPIC_KEYS = BANK.topics.map((t) => t[0]);
+/* ------------------------------------------------------------------ banks, tabs and levels */
+const WPP = window.WPP;
+const TABS = WPP.order.filter((id) => WPP.banks[id]);
+if (!TABS.length) throw new Error("No question banks loaded. Keep the banks/ folder next to index.html.");
+const bankOf = (tab) => WPP.banks[tab];
+const topicName = (tab, k) => (bankOf(tab).topics.find((t) => t[0] === k) || [k, k])[1];
 const topicsOf = (q) => (Array.isArray(q.topic) ? q.topic : [q.topic]);
 
-const LEVELS = [
-  { key: "mcq", n: 1, name: "Recognize", sub: "Multiple choice across every topic", book: "open", label: "Open book",
-    desc: "Quick checks across every topic. Keep the guides open; each answer explains itself and points to the guide section.", items: BANK.mcq },
-  { key: "trace", n: 2, name: "Trace", sub: "Predict exactly what the console prints", book: "open", label: "Open book",
-    desc: "Read code like the test's theory questions do. Write exactly what the console shows, one line per console.log. This is where the strings-vs-numbers trap lives.", items: BANK.trace },
-  { key: "fill", n: 3, name: "Complete", sub: "Fill in the missing code", book: "open", label: "Try closed first",
-    desc: "Real patterns with pieces missing. Try each one without the guide first; open it only if you're stuck.", items: BANK.fill },
-  { key: "explain", n: 4, name: "Explain", sub: "Long-answer theory, by hand", book: "closed", label: "Closed book",
-    desc: "Close the guides. Write the answer the way you would on the test, then mark it against the key points a grader looks for.", items: BANK.explain },
-  { key: "code", n: 5, name: "Write", sub: "Hand-coding problems with real tests", book: "closed", label: "Closed book",
-    desc: "Given a problem, code the solution. Write on paper first if you can, then type it in exactly as written; the tests run what you'd hand in.", items: BANK.code },
-  { key: "mock", n: 6, name: "Mock test", sub: "60 minutes, 40 marks, no running code", book: "closed", label: "Closed book",
-    desc: "Test conditions: a 60-minute clock, theory plus three coding questions, nothing to run until you hand it in.", items: [] },
+const LEVEL_DEFS = [
+  { key: "mcq", name: "Recognize", sub: "Multiple choice across every topic", book: "open", label: "Open book",
+    desc: "Quick checks across every topic. Keep the guides open; each answer explains itself and points to the guide section." },
+  { key: "trace", name: "Trace", sub: "Predict exactly what the console prints", book: "open", label: "Open book",
+    desc: "Read code like the test's theory questions do. Write exactly what the console shows, one line per console.log." },
+  { key: "fill", name: "Complete", sub: "Fill in the missing code", book: "open", label: "Try closed first",
+    desc: "Real patterns with pieces missing. Try each one without the guide first; open it only if you're stuck." },
+  { key: "explain", name: "Explain", sub: "Long-answer theory, by hand", book: "closed", label: "Closed book",
+    desc: "Close the guides. Write the answer the way you would on the test, then mark it against the key points a grader looks for." },
+  { key: "build", name: "Build", sub: "Write HTML forms & CSS, checked in a real browser", book: "closed", label: "Closed book",
+    desc: "Write the HTML or CSS from memory. Your markup is rendered in a real browser and checked: the right controls, names, labels, validation rules and computed styles." },
+  { key: "code", name: "Write", sub: "Hand-coding problems with real tests", book: "closed", label: "Closed book",
+    desc: "Given a problem, code the solution. Write on paper first if you can, then type it in exactly as written; the tests run what you'd hand in." },
+  { key: "mock", name: "Mock test", sub: "60 minutes, theory + code, no running", book: "closed", label: "Closed book",
+    desc: "Test conditions: a 60-minute clock, theory plus coding, nothing to run until you hand it in." },
 ];
-const LV = Object.fromEntries(LEVELS.map((l) => [l.key, l]));
+/* the levels a tab actually has (a level with no items is skipped), numbered 1, 2, 3 … */
+function levelsOf(tab) {
+  const b = bankOf(tab);
+  return LEVEL_DEFS.filter((l) => (b[l.key] || []).length > 0)
+    .map((l, i) => Object.assign({}, l, (b.levels || {})[l.key] || {}, { n: i + 1, tab, items: l.key === "mock" ? [] : b[l.key] }));
+}
+const ITEM_KEYS = ["mcq", "trace", "fill", "explain", "build", "code"];
+const allItems = (tab) => [].concat(...ITEM_KEYS.map((k) => bankOf(tab)[k] || []));
+/* every runnable problem in every bank, by id (for __runTestsFor and the self-test) */
+const allProblems = () => [].concat(...TABS.map((t) => [...bankOf(t).code, ...bankOf(t).build, ...bankOf(t).mock.flatMap((m) => m.coding)]));
+const isMarkup = (p) => p.lang === "html" || p.lang === "css";
+const guideUrl = (file) => `../guides/${file}.pdf`;
 
 /* ------------------------------------------------------------------ state */
-const KEY = "wpp-js-trainer:v1"; // localStorage key: progress stays in this browser only
+const KEY = "wpp-js-trainer:v1"; // localStorage key (kept from the single-unit trainer so old progress carries over); progress stays in this browser only
+const THEME_KEY = "wpp-trainer:theme";
 const fresh = () => ({ items: {}, peeks: {}, drafts: {}, answers: {}, mock: {}, history: [], ui: {} });
 let S = fresh();
 const VIEW = {}; // per-visit, not saved
@@ -455,8 +533,23 @@ function hlHTML(src) {
   }
   return out + esc(src.slice(last));
 }
+function hlCSS(src) {
+  const re = /(\/\*[\s\S]*?\*\/)|("[^"\n]*"|'[^'\n]*')|([a-z-]+)(?=\s*:[^{};]*(?:;|\}))|(::?[a-z-]+)(?=[^{};]*\{)|(\[[^\]\n]*\])|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|em|rem|%|vh|vw|s|ch)?\b)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index));
+    if (m[1]) out += `<span class="c">${esc(m[1])}</span>`;
+    else if (m[2]) out += `<span class="s">${esc(m[2])}</span>`;
+    else if (m[3]) out += `<span class="k">${esc(m[3])}</span>`;
+    else if (m[4] || m[5]) out += `<span class="t">${esc(m[4] || m[5])}</span>`;
+    else if (m[6]) out += `<span class="n">${esc(m[6])}</span>`;
+    last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
+}
+const hl = (src, lang) => (lang === "html" ? hlHTML(src) : lang === "css" ? hlCSS(src) : hlJS(src));
 function codeBlock(src, lang, label) {
-  const pre = h("pre", { class: "code", html: lang === "html" ? hlHTML(src) : hlJS(src) });
+  const pre = h("pre", { class: "code", html: hl(src, lang) });
   return label ? h("div", null, h("div", { class: "code-label" }, h("span", null, label)), pre) : pre;
 }
 
@@ -613,7 +706,7 @@ const Runner = (() => {
     if (v && typeof v === "object") { if (v.nodeType) return "<" + v.tagName.toLowerCase() + (v.id ? "#" + v.id : "") + ">"; try { return JSON.stringify(v); } catch (e) { return String(v); } }
     return String(v);
   };
-  function makeDoc(root, missed) {
+  function makeDoc(root, missed, hooks) {
     const q = (sel) => {
       const t = String(sel).trim();
       if (t === "body" || t === "html") return root;
@@ -628,44 +721,188 @@ const Runner = (() => {
       getElementById: (id) => { const r = root.querySelector("#" + CSS.escape(id)); if (!r) missed.push("#" + id); return r; },
       getElementsByClassName: (c) => root.getElementsByClassName(c),
       getElementsByTagName: (t) => root.getElementsByTagName(t),
+      getElementsByName: (n) => root.querySelectorAll(`[name="${CSS.escape(n)}"]`),
       createElement: (t) => document.createElement(t),
+      createTextNode: (t) => document.createTextNode(t),
+      /* document.forms: by index, and by each form's id or name, like the real HTMLCollection */
+      get forms() {
+        const list = [...root.querySelectorAll("form")];
+        for (const f of list) { if (f.id) list[f.id] = f; const nm = f.getAttribute("name"); if (nm && !(nm in list)) list[nm] = f; }
+        return list;
+      },
       body: root,
-      addEventListener: (...a) => root.addEventListener(...a),
+      addEventListener: (type, fn, o) => { if (type === "DOMContentLoaded") hooks.ready.push(fn); else root.addEventListener(type, fn, o); },
+      removeEventListener: (...a) => root.removeEventListener(...a),
     };
   }
-  /* run code in a root element; the returned handle keeps capturing errors until done() */
+  const STATUS = { 200: "OK", 201: "Created", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 500: "Internal Server Error" };
+  const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  /* run code in a root element; the returned handle keeps capturing errors until done().
+     opts: root, html, setup, prompts, exports, onLog, live (preview: real timers), xhr ({ url: { status, body, error, type } }) */
   function start(code, opts) {
     const root = opts.root; root.innerHTML = opts.html || "";
-    const logs = [], errors = [], missed = [], promptsAsked = [];
+    const logs = [], errors = [], missed = [], promptsAsked = [], requests = [], timers = [], pending = [];
     const queue = (opts.prompts || []).slice();
-    let loops = 0;
+    let loops = 0, dead = false, tid = 0;
     const lg = () => { if (++loops > 200000) throw new Error("__LOOP_LIMIT__"); };
+    const changed = () => { if (opts.onLog) opts.onLog(); };
     const con = {
-      log: (...a) => { logs.push({ t: a.map(fmt).join(" ") }); if (opts.onLog) opts.onLog(); },
-      error: (...a) => { logs.push({ t: a.map(fmt).join(" "), e: true }); if (opts.onLog) opts.onLog(); },
+      log: (...a) => { logs.push({ t: a.map(fmt).join(" ") }); changed(); },
+      error: (...a) => { logs.push({ t: a.map(fmt).join(" "), e: true }); changed(); },
     };
     con.info = con.log; con.warn = con.log; con.table = con.log; con.debug = con.log;
+    const note = (t) => { logs.push({ t, net: true }); changed(); };
     const fakePrompt = (msg) => { promptsAsked.push(msg); return queue.length ? String(queue.shift()) : null; };
-    const fakeAlert = (msg) => { logs.push({ t: "[alert] " + fmt(msg) }); if (opts.onLog) opts.onLog(); };
-    const doc = makeDoc(root, missed);
+    const fakeAlert = (msg) => { logs.push({ t: "[alert] " + fmt(msg) }); changed(); };
     const prefix = opts.setup ? opts.setup + "\n" : "";
     const prefixLines = prefix ? prefix.split("\n").length - 1 : 0;
+    /* run a callback the way the browser would: an error inside it is reported, not fatal */
+    const safe = (fn, self, args) => { if (dead || typeof fn !== "function") return; try { fn.apply(self, args || []); } catch (e) { e.__lineOffset = prefixLines; errors.push(e); changed(); } };
+
+    /* ---- fake network: XMLHttpRequest answered from opts.xhr, delivered asynchronously */
+    const routes = opts.xhr || {};
+    const findRoute = (url) => {
+      if (Object.prototype.hasOwnProperty.call(routes, url)) return routes[url];
+      for (const [pat, r] of Object.entries(routes)) if (pat.includes("*") && new RegExp("^" + pat.split("*").map(escRe).join(".*") + "$").test(url)) return r;
+      return null;
+    };
+    function deliver(x) {
+      const i = pending.indexOf(x);
+      if (i < 0 || dead) return;
+      pending.splice(i, 1);
+      if (x._aborted) return;
+      const r = findRoute(x._url);
+      x.readyState = 4;
+      if (r && r.error) {
+        x.status = 0;
+        note(`${x._method} ${x._url} failed: ${r.error === true ? "network error (offline, or blocked by CORS)" : r.error}`);
+        x._fire("readystatechange"); x._fire("error"); x._fire("loadend");
+        return;
+      }
+      const body = r ? r.body : "Not Found";
+      const text = typeof body === "string" ? body : JSON.stringify(body);
+      x.status = r ? r.status || 200 : 404;
+      x.statusText = STATUS[x.status] || "";
+      x._type = r ? r.type || (typeof body === "string" ? "text/plain" : "application/json") : "text/plain";
+      x.responseText = text;
+      x.response = x.responseType === "json" ? (() => { try { return JSON.parse(text); } catch (e) { return null; } })() : text;
+      note(`${x.status} ${x.statusText} ← ${x._url}${r ? "" : " (this problem's server has no such URL)"}`);
+      x._fire("readystatechange"); x._fire("load"); x._fire("loadend");
+    }
+    class XMLHttpRequest {
+      constructor() {
+        Object.assign(this, { readyState: 0, status: 0, statusText: "", responseText: "", response: "", responseType: "",
+          onload: null, onerror: null, onreadystatechange: null, onloadend: null, _ls: {} });
+      }
+      addEventListener(t, f) { (this._ls[t] = this._ls[t] || []).push(f); }
+      removeEventListener(t, f) { this._ls[t] = (this._ls[t] || []).filter((g) => g !== f); }
+      setRequestHeader() {}
+      getResponseHeader(n) { return /^content-type$/i.test(n) && this._type ? this._type : null; }
+      getAllResponseHeaders() { return this._type ? `content-type: ${this._type}\r\n` : ""; }
+      abort() { this._aborted = true; }
+      _fire(type) {
+        const ev = { type, target: this, currentTarget: this, preventDefault() {} };
+        safe(this["on" + type], this, [ev]);
+        for (const f of this._ls[type] || []) safe(f, this, [ev]);
+      }
+      open(method, url) {
+        this._method = String(method || "GET").toUpperCase(); this._url = String(url); this._sent = false;
+        this.readyState = 1; this._fire("readystatechange");
+      }
+      send(body) {
+        if (this.readyState !== 1 || this._sent) throw new Error("Failed to execute 'send' on 'XMLHttpRequest': call open() first, then send() once.");
+        this._sent = true;
+        requests.push({ method: this._method, url: this._url, body });
+        note(`${this._method} ${this._url}`);
+        pending.push(this);
+        if (opts.live) setTimeout(() => deliver(this), 350);
+      }
+    }
+    const fakeFetch = () => {
+      note("fetch() isn't simulated in this trainer. The course's tool is XMLHttpRequest.");
+      return Promise.reject(new Error("fetch() isn't simulated here: use XMLHttpRequest, as the course does"));
+    };
+
+    /* ---- fake timers: real (but cancellable) in the preview, recorded in tests (a "wait" step runs them) */
+    const addTimer = (fn, ms, args, repeat) => {
+      if (typeof fn !== "function") return 0;
+      const t = { id: ++tid, fn, args, ms: Number(ms) || 0, repeat };
+      timers.push(t);
+      if (opts.live) {
+        const run = () => { if (!repeat) timers.splice(timers.indexOf(t), 1); safe(fn, null, args); };
+        t.real = repeat ? setInterval(run, Math.max(t.ms, 250)) : setTimeout(run, t.ms);
+      }
+      return t.id;
+    };
+    const clearTimer = (id) => { const k = timers.findIndex((t) => t.id === id); if (k >= 0) { const t = timers[k]; clearTimeout(t.real); clearInterval(t.real); timers.splice(k, 1); } };
+
+    /* ---- fake window: onload / load listeners fire after the script, like a real page */
+    const hooks = { ready: [], load: [] };
+    const doc = makeDoc(root, missed, hooks);
+    const win = {
+      document: doc, console: con, alert: fakeAlert, prompt: fakePrompt, JSON, Math,
+      XMLHttpRequest, fetch: fakeFetch,
+      setTimeout: (f, ms, ...a) => addTimer(f, ms, a, false), setInterval: (f, ms, ...a) => addTimer(f, ms, a, true),
+      clearTimeout: clearTimer, clearInterval: clearTimer,
+      location: { href: "http://localhost:5173/", origin: "http://localhost:5173", hostname: "localhost", reload() { note("location.reload(): the page would reload here"); } },
+      onload: null,
+      addEventListener: (type, fn) => { if (type === "load") hooks.load.push(fn); else if (type === "DOMContentLoaded") hooks.ready.push(fn); },
+      removeEventListener: () => {},
+    };
     const ex = opts.exports || [];
     const expCode = ex.map((n) => `${JSON.stringify(n)}: (typeof ${n} !== "undefined" ? ${n} : undefined)`).join(", ");
     const body = prefix + guardLoops(code) + `\n;__exp({${expCode}});`;
-    const handle = { logs, errors, missed, promptsAsked, exported: {}, root, prefixLines, resetLoops: () => { loops = 0; } };
-    const mySink = (e) => { e.__lineOffset = prefixLines; errors.push(e); if (opts.onLog) opts.onLog(); };
+    const handle = {
+      logs, errors, missed, promptsAsked, requests, timers, exported: {}, root, prefixLines, note,
+      resetLoops: () => { loops = 0; },
+      /* deliver every pending XHR reply (tests and traces: "the data arrives now") */
+      flush: () => { let n = 0; while (pending.length && n++ < 200) { loops = 0; deliver(pending[0]); } },
+      /* run the timers that are waiting right now, once each */
+      wait: () => { for (const t of timers.slice()) { if (!t.repeat) timers.splice(timers.indexOf(t), 1); loops = 0; safe(t.fn, null, t.args); } },
+    };
+    root.__wppHandle = handle;
+    const mySink = (e) => { e.__lineOffset = prefixLines; errors.push(e); changed(); };
     sink = mySink;
     try {
-      const fn = compile(body, ["document", "console", "prompt", "alert", "__lg", "__exp"]);
-      fn(doc, con, fakePrompt, fakeAlert, lg, (o) => { handle.exported = o; });
+      const fn = compile(body, ["document", "console", "prompt", "alert", "__lg", "__exp", "window", "XMLHttpRequest", "setTimeout", "setInterval", "clearTimeout", "clearInterval", "fetch"]);
+      fn(doc, con, fakePrompt, fakeAlert, lg, (o) => { handle.exported = o; }, win, XMLHttpRequest, win.setTimeout, win.setInterval, clearTimer, clearTimer, fakeFetch);
+      /* the page finished loading: DOMContentLoaded, then load */
+      for (const f of hooks.ready) { loops = 0; safe(f, doc, [new Event("DOMContentLoaded")]); }
+      for (const f of hooks.load) { loops = 0; safe(f, win, [new Event("load")]); }
+      if (typeof win.onload === "function") { loops = 0; safe(win.onload, win, [new Event("load")]); }
     } catch (e) { e.__lineOffset = prefixLines; errors.push(e); }
-    handle.done = () => { if (sink === mySink) sink = null; };
+    handle.done = () => {
+      if (sink === mySink) sink = null;
+      dead = true;
+      for (const t of timers) { clearTimeout(t.real); clearInterval(t.real); }
+      if (root.__wppHandle === handle) root.__wppHandle = null;
+    };
     handle.activate = () => { sink = mySink; };
     return handle;
   }
   return { start, detect, get mode() { if (!mode) detect(); return mode; } };
 })();
+
+/* Forms must never navigate the trainer away. A real submit (button click, Enter) is recorded and cancelled
+   here, after the page's own handlers have run, so e.defaultPrevented tells us what the student's code decided. */
+function guardSubmit(e) {
+  const form = e.target;
+  if (!form || form.tagName !== "FORM") return;
+  if (form.__wppSent === undefined) form.__wppSent = !e.defaultPrevented;
+  const r = form.closest(".page-root, .test-root");
+  const hd = r && r.__wppHandle;
+  if (hd && e.isTrusted) hd.note(form.__wppSent
+    ? `form submitted: the browser would send it to ${form.getAttribute("action") || "this page"} by ${(form.getAttribute("method") || "get").toUpperCase()}`
+    : "submit cancelled by your code: nothing was sent");
+  if (e.isTrusted) form.__wppSent = undefined;
+  e.preventDefault();
+}
+window.addEventListener("submit", guardSubmit);
+HTMLFormElement.prototype.submit = function () {
+  this.__wppSent = true;
+  const r = this.closest && this.closest(".page-root, .test-root");
+  if (r && r.__wppHandle) r.__wppHandle.note("form.submit() sends the form straight away: no submit event, no validation");
+};
 
 function lineOf(e) {
   const stack = String((e && e.stack) || "");
@@ -750,9 +987,16 @@ function lint(code, prob) {
       const tag = mm[1], id = mm[2];
       if (["p", "li", "span", "h1", "h2", "h3", "ul", "ol", "td", "div"].includes(tag) && new RegExp(`["'\`]#${id}["'\`]\\s*\\)\\s*\\.\\s*value\\b`).test(code))
         add(`<code>#${esc(id)}</code> is a <code>&lt;${tag}&gt;</code>, which has no <code>.value</code>. Write to it with <code>.innerText</code>${tag === "ul" || tag === "ol" ? " or <code>.innerHTML</code>" : ""}.`);
+      if (tag === "input" && new RegExp(`id="${id}"[^>]*type="checkbox"|type="checkbox"[^>]*id="${id}"`).test(prob.html) && new RegExp(`["'\`]#${id}["'\`]\\s*\\)\\s*\\.\\s*value\\b`).test(code))
+        add(`<code>#${esc(id)}</code> is a checkbox: read it with <code>.checked</code> (true/false). Its <code>.value</code> is just <code>"on"</code>.`);
       if (new RegExp(`querySelector\\s*\\(\\s*["'\`]${id}["'\`]`).test(code)) add(`<code>querySelector("${esc(id)}")</code> looks for a <code>&lt;${esc(id)}&gt;</code> tag. For the id, write <code>"#${esc(id)}"</code>.`);
     }
   }
+  if (/\.on[a-z]+\s*=\s*[A-Za-z_$][\w$]*\s*\(\s*\)\s*(;|$|\n)/m.test(s)) add("Assign the function itself, without <code>()</code>: <code>xhr.onload = showData</code>. With <code>()</code> it runs right away and its return value (usually <code>undefined</code>) becomes the handler.");
+  if (/addEventListener\s*\(\s*["'`]submit["'`]/.test(s) && !/preventDefault\s*\(/.test(s)) add("With <code>addEventListener(\"submit\", …)</code>, <code>return false</code> does <strong>not</strong> stop the form. Call <code>event.preventDefault()</code>. (<code>return false</code> only works with <code>form.onsubmit = function () {…}</code>.)");
+  if (/JSON\.parse\s*\(\s*(xhr|this|request|req)\s*\)/.test(s)) add("Parse the text, not the request object: <code>JSON.parse(this.responseText)</code>.");
+  if (/\.send\s*\(/.test(s) && /XMLHttpRequest/.test(s) && !/\.open\s*\(/.test(s)) add("Call <code>xhr.open(\"GET\", url)</code> before <code>xhr.send()</code>.");
+  if (/\bresponsetext\b|\.ResponseText\b|\.responseTXT\b/i.test(s) && !/\.responseText\b/.test(s)) add("The property is spelled <code>responseText</code> (capital T).");
   if (/\.length\s*\(/.test(s)) add("<code>length</code> is a property, not a function: <code>arr.length</code> with no <code>()</code>.");
   if (/\.(innerHtml|innertext|Innertext|InnerText|InnerHTML|queryselector|QuerySelector|querySelecter|addEventlistener|addeventlistener|AddEventListener|Push|Splice)\b/.test(s) || /\b(Console\.log|console\.Log|Document\.querySelector)/.test(s))
     add("JavaScript is case-sensitive: <code>querySelector</code>, <code>addEventListener</code>, <code>innerText</code>, <code>innerHTML</code>, <code>console.log</code>.");
@@ -768,7 +1012,7 @@ const shown = (s) => { const t = String(s == null ? "" : s).replace(/\s+/g, " ")
 function getPath(obj, path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj); }
 
 function check(c, handle) {
-  const root = handle.root; const lines = handle.logs.map((l) => norm(l.t));
+  const root = handle.root; const lines = handle.logs.filter((l) => !l.net).map((l) => norm(l.t));
   const el = (sel) => root.querySelector(sel);
   if (c.text) {
     const e = el(c.text); if (!e) return [false, `<code>${esc(c.text)}</code> is missing from the page.`];
@@ -815,6 +1059,37 @@ function check(c, handle) {
     const [arr, prop, val] = c.none; const a = handle.exported[arr];
     return [Array.isArray(a) && !a.some((o) => o && o[prop] === val), `<code>${esc(arr)}</code> should no longer contain ${esc(val)}.`];
   }
+  if (c.submitted) {
+    const f = el(c.submitted); if (!f) return [false, `<code>${esc(c.submitted)}</code> is missing from the page.`];
+    const sent = !!f.__wppSent;
+    return [sent === c.eq, c.eq
+      ? (f.__wppBlocked ? "The data is valid, so the form should be sent, but the browser's built-in validation blocked it." : "The data is valid, so the form should be sent: your submit handler cancelled it.")
+      : (f.__wppBlocked ? "" : "The data is invalid, so the form must <strong>not</strong> be sent: it went through. Return <code>false</code> from <code>onsubmit</code>, or call <code>event.preventDefault()</code>.")];
+  }
+  if (c.valid) {
+    const e = el(c.valid); if (!e) return [false, `<code>${esc(c.valid)}</code> is missing from the page.`];
+    const v = e.checkValidity();
+    return [v === c.eq, `<code>${esc(c.valid)}</code> should be ${c.eq ? "valid" : "invalid"} here: the browser says it's ${v ? "valid" : "invalid"}.`];
+  }
+  if (c.req) {
+    const want = c.req.toLowerCase(); const hits = handle.requests.filter((r) => r.url.toLowerCase().includes(want));
+    const ok = c.n == null ? hits.length > 0 : hits.length === c.n;
+    const made = handle.requests.length ? handle.requests.map((r) => `<code>${esc(r.method + " " + r.url)}</code>`).join(", ") : "none";
+    return [ok, `Expected ${c.n == null ? "a request" : c.n + " request" + (c.n === 1 ? "" : "s")} to a URL containing <code>${esc(c.req)}</code>. Requests made: ${made}.`];
+  }
+  if (c.count) {
+    const [sel, n] = c.count; const k = root.querySelectorAll(sel).length;
+    return [k === n, `Expected ${n} × <code>${esc(sel)}</code> on the page: found ${k}.`];
+  }
+  if (c.attr) {
+    const e = el(c.attr); const v = e ? e.getAttribute(c.name) : null;
+    const ok = v != null && ("has" in c ? norm(v).includes(c.has) : v === c.eq);
+    return [ok, e ? `<code>${esc(c.attr)}</code> should have <code>${esc(c.name)}</code> ${"has" in c ? "containing" : "="} “${esc("has" in c ? c.has : c.eq)}”: it's ${v == null ? "missing" : shown(v)}.` : `<code>${esc(c.attr)}</code> is missing from the page.`];
+  }
+  if (c.cls) {
+    const e = el(c.cls); const v = !!e && e.classList.contains(c.name);
+    return [!!e && v === c.eq, e ? `<code>${esc(c.cls)}</code> should ${c.eq ? "" : "not "}have the class <code>${esc(c.name)}</code>.` : `<code>${esc(c.cls)}</code> is missing from the page.`];
+  }
   return [false, "Unknown check"];
 }
 
@@ -826,20 +1101,40 @@ function runTests(code, prob, root) {
     const userDeclares = prob.setup && declares(code, prob.setup.name);
     if (t.setup && userDeclares) { out.push({ name: t.name, skip: true, items: [], errors: [] }); continue; }
     const setup = t.setup ? t.setup : (prob.setup && !userDeclares ? prob.setup.code : null);
-    const handle = Runner.start(code, { root, html: prob.html, setup, prompts: t.prompts || prob.prompts || [], exports: prob.exports });
+    const handle = Runner.start(code, { root, html: prob.html, setup, prompts: t.prompts || prob.prompts || [], exports: prob.exports, xhr: t.xhr || prob.xhr });
     const items = []; const errs = [];
     let seen = 0;
     const takeErrors = (where) => { while (seen < handle.errors.length) { errs.push({ e: handle.errors[seen], where }); seen++; } };
     takeErrors("when the page loaded");
+    handle.flush(); takeErrors("when the server's reply arrived");
     for (const step of t.steps) {
       if (step.set || step.choose) {
         const sel = step.set || step.choose; const e = root.querySelector(sel);
         if (e) e.value = step.v; else items.push([false, `<code>${esc(sel)}</code> is missing from the page.`]);
+      } else if (step.type) {
+        const e = root.querySelector(step.type);
+        if (!e) items.push([false, `<code>${esc(step.type)}</code> is missing from the page.`]);
+        else { e.value = step.v; handle.resetLoops(); e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); takeErrors(`while typing into <code>${esc(step.type)}</code>`); handle.flush(); }
       } else if (step.tick) {
         const e = root.querySelector(step.tick); if (e) e.checked = step.v;
       } else if (step.click) {
         const e = root.querySelector(step.click); handle.resetLoops();
-        if (e) { e.click(); takeErrors(`when <code>${esc(step.click)}</code> was clicked`); }
+        if (e) { e.click(); takeErrors(`when <code>${esc(step.click)}</code> was clicked`); handle.flush(); takeErrors("when the server's reply arrived"); }
+        else items.push([false, `<code>${esc(step.click)}</code> is missing from the page.`]);
+      } else if (step.submit) {
+        const f = root.querySelector(step.submit); handle.resetLoops();
+        if (!f) items.push([false, `<code>${esc(step.submit)}</code> is missing from the page.`]);
+        else {
+          f.__wppSent = undefined; f.__wppBlocked = false;
+          if (!f.noValidate && !f.checkValidity()) { f.__wppSent = false; f.__wppBlocked = true; }
+          else {
+            const ok = f.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+            if (f.__wppSent === undefined) f.__wppSent = ok;
+            takeErrors("when the form was submitted"); handle.flush(); takeErrors("when the server's reply arrived");
+          }
+        }
+      } else if (step.wait) {
+        handle.wait(); takeErrors("when a timer went off"); handle.flush(); takeErrors("when the server's reply arrived");
       } else if (step.call) {
         const fn = handle.exported[step.call];
         if (typeof fn !== "function") { items.push([false, `Couldn't find a function named <code>${esc(step.call)}</code>. Check the name and that it's declared with <code>const ${esc(step.call)} = (…) =&gt; {…}</code>.`]); continue; }
@@ -853,49 +1148,198 @@ function runTests(code, prob, root) {
     }
     takeErrors("while running");
     handle.done();
-    const noLogs = !prob.html && handle.logs.length === 0 && errs.length === 0;
+    const noLogs = !prob.html && handle.logs.filter((l) => !l.net).length === 0 && errs.length === 0;
     if (VIEW.live && VIEW.live !== handle) VIEW.live.activate();
     out.push({ name: t.name, pass: errs.length === 0 && items.every((x) => x[0]), items, errors: errs.map((x) => Object.assign(explainError(x.e, handle, prob), { where: x.where })), logs: handle.logs, noLogs });
   }
   return out;
 }
 
-/* ================================================================== VIEWS */
-let main, testRoot;
-function route() { const r = (location.hash || "#home").slice(1); return LV[r] || r === "home" ? r : "home"; }
-function go(r) { if (location.hash !== "#" + r) location.hash = r; else render(); }
-
-function levelStats(key) {
-  const items = LV[key].items;
-  let r = 0, a = 0, w = 0;
-  for (const q of items) { const s = st(q.id); if (s === "right") r++; else if (s === "aided") a++; else if (s === "wrong") w++; }
-  return { r, a, w, n: items.length };
+/* ================================================================== MARKUP (Build level)
+   The student's HTML (or the given HTML + the student's CSS) is rendered inside a shadow root, so it gets the
+   browser's real default styles and validation, can't leak styles into the trainer, and can't navigate away. */
+const CONTROL_SEL = "input:not([type=hidden]):not([type=submit]):not([type=reset]):not([type=button]):not([type=image]), select, textarea";
+const NAMED_SEL = "input:not([type=submit]):not([type=reset]):not([type=button]):not([type=image]), select, textarea";
+function mountMarkup(host, prob, code) {
+  host.replaceChildren();
+  const box = h("div", { class: "markup-host" }); host.append(box);
+  const sr = box.attachShadow({ mode: "open" });
+  const base = `<style>:host{all:initial;display:block;background:#fff;color:#111;font:16px/1.4 "Times New Roman",Times,serif;padding:14px}</style>`;
+  sr.innerHTML = base + (prob.lang === "css" ? `<style>${code}</style>${prob.given || ""}` : code);
+  sr.addEventListener("submit", (e) => {
+    const f = e.target; e.preventDefault();
+    if (host.__onNote) host.__onNote(`form submitted: the browser would send it to ${f.getAttribute("action") || "this page"} by ${(f.getAttribute("method") || "get").toUpperCase()}`);
+  });
+  sr.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (a) e.preventDefault(); });
+  return sr;
 }
-function topicStats() {
-  const all = [...BANK.mcq, ...BANK.trace, ...BANK.fill, ...BANK.explain, ...BANK.code];
-  return TOPIC_KEYS.map((k) => {
+const stripCssComments = (c) => String(c).replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, "");
+function markupLint(code, prob) {
+  const out = []; const add = (m) => { if (!out.includes(m)) out.push(m); };
+  const src = stripCssComments(code);
+  if (prob.lang === "html") {
+    if (/<\/input\s*>/i.test(src)) add("<code>&lt;input&gt;</code> is an empty element: it has no closing tag. Write <code>&lt;input … /&gt;</code>.");
+    const ids = new Set([...src.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1]));
+    for (const m of src.matchAll(/<label\b[^>]*\bfor\s*=\s*["']([^"']+)["']/gi)) if (!ids.has(m[1])) add(`<code>&lt;label for="${esc(m[1])}"&gt;</code> doesn't match any element's <code>id</code>. <code>for</code> must equal the control's <code>id</code> (not its <code>name</code>).`);
+    for (const m of src.matchAll(/<input\b[^>]*>/gi)) if (/type\s*=\s*["']?(radio|checkbox)/i.test(m[0]) && !/\bvalue\s*=/i.test(m[0])) { add("Every radio button and checkbox needs a <code>value</code>. Without one, the server receives just <code>on</code>."); break; }
+    if (/<form\b[\s\S]*<form\b/i.test(src) && !/<\/form>[\s\S]*<form\b/i.test(src)) add("Forms can't be nested inside other forms.");
+    if (/<textarea\b[^>]*\bvalue\s*=/i.test(src)) add("A <code>&lt;textarea&gt;</code> has no <code>value</code> attribute. Put the default text between its tags.");
+    if (/<select\b[^>]*\btype\s*=/i.test(src)) add("<code>&lt;select&gt;</code> has no <code>type</code>. The choices are <code>&lt;option&gt;</code> elements inside it.");
+    if (/<option\b[^>]*\bname\s*=/i.test(src)) add("The <code>name</code> goes on the <code>&lt;select&gt;</code>; each <code>&lt;option&gt;</code> gets a <code>value</code>.");
+  } else {
+    if (/\b(input|button|select|textarea|label)\s+\[[a-z-]+\s*(?:[~|^$*]?=|\])/i.test(src.replace(/\{[^}]*\}/g, "{}"))) add("A space before <code>[</code> makes it a descendant selector: <code>input [type=\"submit\"]</code> means “a submit-typed element <em>inside</em> an input”, which never matches. Write <code>input[type=\"submit\"]</code> with no space.");
+    if (/border-box/.test(src) && !/box-sizing\s*:/.test(src)) add("<code>border-box</code> is a value of the <code>box-sizing</code> property: <code>box-sizing: border-box;</code>.");
+    if (/inline\s+block/.test(src)) add("It's <code>inline-block</code>, with a hyphen.");
+    if (/[^:]:\s*(valid|invalid|required|optional|in-range|out-of-range)\b/.test(src) && /\s:(valid|invalid|required|optional|in-range|out-of-range)\b/.test(src)) add("A space before <code>:invalid</code> (or another pseudo-class) means “any invalid element <em>inside</em>”. Attach it directly: <code>input:invalid</code>.");
+  }
+  return out;
+}
+function checkMarkup(c, sr, code) {
+  const all = (sel) => { try { return [...sr.querySelectorAll(sel)]; } catch (e) { return null; } };
+  const bad = (sel) => [false, `<code>${esc(sel)}</code> isn't a valid selector (this is a bug in the question).`];
+  if (c.q) {
+    const els = all(c.q); if (!els) return bad(c.q);
+    const k = els.length; const ok = c.n != null ? k === c.n : k >= (c.min || 1);
+    return [ok, c.msg || `Expected ${c.n != null ? "exactly " + c.n : (c.min || 1) > 1 ? "at least " + c.min : "an element matching"} <code>${esc(c.q)}</code>: found ${k}.`];
+  }
+  if (c.labels) {
+    const els = all(c.labels === true ? CONTROL_SEL : c.labels) || [];
+    const miss = els.filter((el) => !el.closest("label") && !(el.id && (all(`label[for="${CSS.escape(el.id)}"]`) || []).length));
+    const tag = (el) => `&lt;${el.tagName.toLowerCase()}${el.getAttribute("name") ? ` name="${esc(el.getAttribute("name"))}"` : el.id ? ` id="${esc(el.id)}"` : ""}&gt;`;
+    return [els.length > 0 && miss.length === 0, els.length ? `These controls have no <code>&lt;label&gt;</code> (use <code>for</code> = the control's <code>id</code>): ${miss.map((el) => `<code>${tag(el)}</code>`).join(", ")}.` : "No form controls found."];
+  }
+  if (c.names) {
+    const els = all(c.names === true ? NAMED_SEL : c.names) || [];
+    const miss = els.filter((el) => !el.getAttribute("name"));
+    return [els.length > 0 && miss.length === 0, els.length ? `${miss.length} control${miss.length === 1 ? " has" : "s have"} no <code>name</code>, so ${miss.length === 1 ? "its" : "their"} data would never reach the server.` : "No form controls found."];
+  }
+  if (c.group) {
+    const els = all(c.group) || []; const names = new Set(els.map((e) => e.getAttribute("name")));
+    const vals = els.map((e) => e.getAttribute("value"));
+    const ok = els.length >= (c.min || 2) && names.size === 1 && !names.has(null) && !names.has("") && vals.every((v) => v) && new Set(vals).size === vals.length;
+    return [ok, els.length < (c.min || 2) ? `Expected at least ${c.min || 2} × <code>${esc(c.group)}</code>: found ${els.length}.`
+      : names.size !== 1 || names.has(null) ? "Every button in the group must share the <strong>same</strong> <code>name</code>, or they won't act as one group."
+      : "Each one needs its own, different <code>value</code>: that's what gets sent for the chosen one."];
+  }
+  if (c.valid) {
+    const [sel, val] = c.valid; const e = sr.querySelector(sel);
+    if (!e) return [false, `<code>${esc(sel)}</code> is missing.`];
+    if ("checked" in c) e.checked = c.checked; else e.value = val;
+    const v = e.checkValidity();
+    const what = "checked" in c ? (c.checked ? "ticked" : "left unticked") : val === "" ? "left empty" : `with <samp>${esc(val)}</samp> typed in`;
+    return [v === c.eq, c.msg || `<code>${esc(sel)}</code> ${what} should be ${c.eq ? "accepted" : "rejected"} by the browser: it was ${v ? "accepted" : "rejected"}.`];
+  }
+  if (c.css) {
+    const [sel, prop] = c.css; const els = all(sel);
+    if (!els) return bad(sel);
+    if (!els.length) return [false, `<code>${esc(sel)}</code> is missing.`];
+    const vals = els.map((e) => getComputedStyle(e).getPropertyValue(prop).trim());
+    const ok = "eq" in c ? vals.every((v) => v === c.eq) : vals.every((v) => v !== c.not);
+    return [ok, c.msg || ("eq" in c ? `<code>${esc(sel)}</code> should have <code>${esc(prop)}: ${esc(c.eq)}</code>: it has <code>${esc(vals.find((v) => v !== c.eq) || vals[0])}</code>.` : `<code>${esc(sel)}</code> should not have <code>${esc(prop)}: ${esc(c.not)}</code>.`)];
+  }
+  if (c.src) return [new RegExp(c.src, "i").test(stripCssComments(code)), c.msg || "Not found in your code."];
+  return [false, "Unknown check"];
+}
+/* same result shape as runTests: one "test" per check, each on a fresh copy of the page */
+function runMarkup(code, prob, host) {
+  const scratch = h("div"); host.append(scratch);
+  const out = prob.checks.map((c) => {
+    const sr = mountMarkup(scratch, prob, code);
+    let res;
+    try { res = checkMarkup(c, sr, code); } catch (e) { res = [false, esc(String(e.message || e))]; }
+    return { name: c.t, pass: res[0], items: [res], errors: [] };
+  });
+  scratch.remove();
+  return out;
+}
+const runAny = (code, prob, root) => (isMarkup(prob) ? runMarkup(code, prob, root) : runTests(code, prob, root));
+const lintAny = (code, prob) => (isMarkup(prob) ? markupLint(code, prob) : lint(code, prob));
+
+/* ================================================================== VIEWS
+   Routes:  #/  home (all units) · #forms  a unit's home · #forms/trace  one level of that unit */
+let main, testRoot;
+function route() {
+  let raw = (location.hash || "#/").replace(/^#\/?/, "");
+  if (raw === "home") raw = "";
+  const [tab, level] = raw.split("/");
+  if (!tab) return { tab: null };
+  if (!bankOf(tab)) {
+    /* old single-unit links (#mcq, #code …) belong to the JavaScript tab */
+    if (bankOf("js") && levelsOf("js").some((l) => l.key === tab)) return { tab: "js", level: tab };
+    return { tab: null };
+  }
+  const lv = levelsOf(tab).find((l) => l.key === level);
+  return { tab, level: lv ? lv.key : null };
+}
+const href = (tab, level) => (tab ? `#${tab}${level ? "/" + level : ""}` : "#/");
+function go(tab, level) { const want = href(tab, level); if (location.hash !== want) location.hash = want; else render(); }
+
+function levelStats(l) {
+  let r = 0, a = 0, w = 0;
+  for (const q of l.items) { const s = st(q.id); if (s === "right") r++; else if (s === "aided") a++; else if (s === "wrong") w++; }
+  return { r, a, w, n: l.items.length };
+}
+function tabStats(tab) {
+  let r = 0, a = 0, w = 0, n = 0;
+  for (const q of allItems(tab)) { n++; const s = st(q.id); if (s === "right") r++; else if (s === "aided") a++; else if (s === "wrong") w++; }
+  return { r, a, w, n };
+}
+function mockBest(tab) {
+  const ids = new Set(bankOf(tab).mock.map((m) => m.id));
+  const hist = S.history.filter((x) => ids.has(x.id));
+  return hist.length ? Math.max(...hist.map((x) => x.score / x.max)) : null;
+}
+function topicStats(tab) {
+  const all = allItems(tab);
+  return bankOf(tab).topics.map(([k, name]) => {
     const its = all.filter((q) => topicsOf(q).includes(k));
     let tried = 0, score = 0;
     for (const q of its) { const s = st(q.id); if (!s) continue; tried++; score += s === "right" ? 1 : s === "aided" ? 0.5 : 0; }
-    return { k, name: TOPIC[k], total: its.length, tried, pct: tried ? score / tried : 0 };
-  });
+    return { k, name, total: its.length, tried, pct: tried ? score / tried : 0 };
+  }).filter((t) => t.total > 0);
 }
+const bar3 = (s) => h("div", { class: "bar" }, h("i", { class: "r", style: `width:${s.n ? (s.r / s.n) * 100 : 0}%` }), h("i", { class: "a", style: `width:${s.n ? (s.a / s.n) * 100 : 0}%` }), h("i", { class: "w", style: `width:${s.n ? (s.w / s.n) * 100 : 0}%` }));
 
-function renderNav() {
+/* ---------------------------------------------------------------- nav: unit tabs, level rail */
+function renderTopbar() {
   const r = route();
-  const toc = document.getElementById("app-toc"); const top = document.getElementById("app-topnav");
-  toc.replaceChildren(); top.replaceChildren();
-  toc.append(h("a", { href: "#home", "aria-current": r === "home" ? "page" : null }, h("span", { class: "num" }, "0"), h("span", { class: "t" }, "Start here"), h("span", { class: "meter" })));
-  top.append(h("a", { href: "#home", "aria-current": r === "home" ? "page" : null }, "Start"));
-  for (const l of LEVELS) {
-    let pct = 0;
-    if (l.key === "mock") pct = S.history.length ? Math.max(...S.history.map((x) => x.score / x.max)) : 0;
-    else { const s = levelStats(l.key); pct = (s.r + s.a + s.w) / s.n; }
-    toc.append(h("a", { href: "#" + l.key, "aria-current": r === l.key ? "page" : null },
-      h("span", { class: "num" }, l.n), h("span", { class: "t" }, l.name),
-      h("span", { class: "meter" }, h("i", { style: `width:${Math.round(pct * 100)}%` }))));
-    top.append(h("a", { href: "#" + l.key, "aria-current": r === l.key ? "page" : null }, `${l.n} ${l.name}`));
+  const tabs = document.getElementById("app-tabs");
+  tabs.replaceChildren();
+  tabs.append(h("a", { class: "tab", href: "#/", "aria-current": !r.tab ? "page" : null }, h("span", { class: "tl" }, "Home"), h("span", { class: "ts" }, "All units"), h("span", { class: "tm" })));
+  for (const id of TABS) {
+    const b = bankOf(id); const s = tabStats(id);
+    const pct = s.n ? (s.r + s.a * 0.5) / s.n : 0;
+    tabs.append(h("a", { class: "tab", href: href(id), "aria-current": r.tab === id ? "page" : null, title: b.title },
+      h("span", { class: "tl" }, b.tab), h("span", { class: "ts" }, b.short || ""), h("span", { class: "tm" }, h("i", { style: `width:${Math.round(pct * 100)}%` }))));
   }
+  const cur = tabs.querySelector('[aria-current="page"]');
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function renderNav() {
+  renderTopbar();
+  const r = route();
+  const frame = document.getElementById("app-frame");
+  const rail = document.getElementById("app-rail"), lb = document.getElementById("app-levelbar");
+  rail.replaceChildren(); lb.replaceChildren();
+  if (!r.tab) { frame.classList.add("no-rail"); lb.style.display = "none"; return; }
+  frame.classList.remove("no-rail"); lb.style.display = "";
+  const b = bankOf(r.tab);
+  const toc = h("nav", { class: "toc", "aria-label": "Levels" });
+  toc.append(h("a", { href: href(r.tab), "aria-current": !r.level ? "page" : null }, h("span", { class: "num" }, "0"), h("span", { class: "t" }, "Start here"), h("span", { class: "meter" })));
+  lb.append(h("a", { href: href(r.tab), "aria-current": !r.level ? "page" : null }, "Start"));
+  for (const l of levelsOf(r.tab)) {
+    let pct;
+    if (l.key === "mock") pct = mockBest(r.tab) || 0;
+    else { const s = levelStats(l); pct = s.n ? (s.r + s.a + s.w) / s.n : 0; }
+    toc.append(h("a", { href: href(r.tab, l.key), "aria-current": r.level === l.key ? "page" : null },
+      h("span", { class: "num" }, l.n), h("span", { class: "t" }, l.name), h("span", { class: "meter" }, h("i", { style: `width:${Math.round(pct * 100)}%` }))));
+    lb.append(h("a", { href: href(r.tab, l.key), "aria-current": r.level === l.key ? "page" : null }, `${l.n} ${l.name}`));
+  }
+  const facts = h("div", { class: "facts" });
+  for (const [file, label] of b.guides || []) facts.append(h("a", { href: guideUrl(file), target: "_blank", rel: "noopener" }, "📄 " + label));
+  for (const [k, v] of (b.format || []).slice(0, 2)) facts.append(h("span", null, h("b", null, k), " · " + v));
+  facts.append(h("a", { href: "../#study-guides" }, "← All study guides"));
+  rail.append(h("div", { class: "rail-h" }, h("span", { class: "k" }, "Unit"), h("span", { class: "t" }, b.tab)), toc, facts);
 }
 
 function render() {
@@ -904,100 +1348,139 @@ function render() {
   renderNav();
   main.replaceChildren();
   const wrap = h("div", { class: "wrap" });
-  if (r === "home") renderHome(wrap);
-  else if (r === "mock") renderMock(wrap);
-  else renderLevel(wrap, LV[r]);
+  if (!r.tab) renderHome(wrap);
+  else if (!r.level) renderTabHome(wrap, r.tab);
+  else {
+    const l = levelsOf(r.tab).find((x) => x.key === r.level);
+    if (l.key === "mock") renderMock(wrap, r.tab, l);
+    else renderLevel(wrap, l);
+  }
   main.append(wrap);
+  document.title = (r.tab ? bankOf(r.tab).tab + " · " : "") + "Trainer · Web Programming Principles";
   if (VIEW.scrollTop) { window.scrollTo(0, 0); VIEW.scrollTop = false; }
 }
 
-/* ---------------------------------------------------------------- home */
+/* ---------------------------------------------------------------- home: pick a unit */
 function renderHome(wrap) {
-  const totalItems = LEVELS.reduce((a, l) => a + l.items.length, 0);
-  const done = Object.values(S.items).filter((x) => x && x.s).length;
+  const total = TABS.reduce((a, t) => a + allItems(t).length, 0);
+  const done = TABS.reduce((a, t) => a + allItems(t).filter((q) => st(q.id)).length, 0);
   wrap.append(h("section", { class: "hero" },
     h("div", null,
+      h("div", { class: "kicker" }, "Web Programming Principles · HTML, CSS & JavaScript"),
       h("h1", { html: "Practise until you can write it <mark>in pencil</mark>" }),
-      h("p", null, "Six levels of JavaScript practice. Levels 1–3 are open book: use your HTML, CSS and JavaScript guides as you go. Levels 4–6 are closed: you explain and code from memory, the way the paper test asks.")),
+      h("p", null, "One tab per unit. Every unit climbs the same ladder: recognize it, trace it, complete it, explain it, build or write it, then sit a timed mock test. Your progress saves in this browser.")),
     h("dl", { class: "exam-card" },
-      h("div", { class: "h" }, h("span", null, "Test format"), h("span", { class: "muted small" }, "Web Programming Principles")),
-      h("dt", null, "Format"), h("dd", null, "Paper, pencil and eraser"),
+      h("div", { class: "h" }, h("span", null, "How the tests work"), h("span", { class: "muted small" }, "Web Programming Principles")),
       h("dt", null, "Time"), h("dd", null, "60 minutes"),
-      h("dt", null, "Questions"), h("dd", null, "Theory + “given a problem, code the solution in JavaScript”"))));
+      h("dt", null, "Questions"), h("dd", null, "Terms and theory + “show the correct code”"),
+      h("dt", null, "Practice"), h("dd", null, `${done} of ${total} items attempted`))));
+  wrap.append(h("div", { class: "section-h" }, h("h2", null, "Pick your unit"), h("p", null, "Each tab has its own levels, topics, guides and mock tests.")));
+  const grid = h("div", { class: "exams" });
+  TABS.forEach((id, i) => {
+    const b = bankOf(id); const s = tabStats(id);
+    grid.append(h("a", { class: "examtile", href: href(id) },
+      i === TABS.length - 1 ? h("span", { class: "stamp" }, "Newest") : null,
+      h("span", { class: "et" }, b.tab), h("span", { class: "es" }, b.title), h("span", { class: "ed" }, b.blurb || ""),
+      bar3(s), h("span", { class: "cnt" }, `${s.r + s.a + s.w}/${s.n} done · ${s.r} unaided`)));
+  });
+  wrap.append(grid);
+  wrap.append(h("div", { class: "howto" },
+    h("div", null, h("h3", null, "Open book first"), h("p", null, "Recognize, Trace and Complete: keep the guides open. Every answer names the guide section (e.g. VAL §6.2) so you can read just that part.")),
+    h("div", null, h("h3", null, "Then close the guides"), h("p", null, "Explain, Build and Write hide the references. Peeking or taking a hint still counts, but as yellow, so you can see what you really know.")),
+    h("div", null, h("h3", null, "Write before you type"), h("p", null, "For coding, write on paper, then type it in exactly as written, typos included. The checks show what a grader would catch."))));
+  wrap.append(h("div", { class: "actions" }, h("a", { href: "../#study-guides" }, "← Study guides (PDF)"), h("span", { class: "spacer" }),
+    confirmButton("Reset all progress", "Erase every answer and score in every unit?", "Yes, reset", () => { S = fresh(); save(); render(); }, "ghost")));
+}
 
-  const path = h("div", { class: "path" });
-  for (const l of LEVELS) {
+/* ---------------------------------------------------------------- a unit's home */
+function renderTabHome(wrap, tab) {
+  const b = bankOf(tab); const levels = levelsOf(tab);
+  const card = h("dl", { class: "exam-card" }, h("div", { class: "h" }, h("span", null, "Test format"), h("span", { class: "muted small" }, b.tab)));
+  for (const [k, v] of b.format || []) card.append(h("dt", null, k), h("dd", null, v));
+  const guides = h("div", { class: "guides-row" });
+  for (const [file, label] of b.guides || []) guides.append(h("a", { class: "guide-link", href: guideUrl(file), target: "_blank", rel: "noopener" }, h("span", { class: "gn" }, file.slice(0, 2)), label));
+  wrap.append(h("section", { class: "hero" },
+    h("div", null, h("div", { class: "kicker" }, b.tab + " · trainer"), h("h1", null, b.title), h("p", null, b.blurb || ""), h("div", { style: "margin-top:16px" }, guides)),
+    card));
+
+  const path = h("div", { class: "path", style: `--cols:${levels.length}` });
+  for (const l of levels) {
     let bar, cnt;
     if (l.key === "mock") {
-      const best = S.history.length ? Math.max(...S.history.map((x) => x.score / x.max)) : null;
+      const best = mockBest(tab);
       bar = h("div", { class: "bar" }, h("i", { class: "r", style: `width:${best ? Math.round(best * 100) : 0}%` }));
-      cnt = best == null ? "Not taken yet" : `Best: ${Math.round(best * 100)}%`;
+      cnt = best == null ? `${b.mock.length} mock${b.mock.length === 1 ? "" : "s"} · not taken yet` : `Best: ${Math.round(best * 100)}%`;
     } else {
-      const s = levelStats(l.key);
-      bar = h("div", { class: "bar" }, h("i", { class: "r", style: `width:${(s.r / s.n) * 100}%` }), h("i", { class: "a", style: `width:${(s.a / s.n) * 100}%` }), h("i", { class: "w", style: `width:${(s.w / s.n) * 100}%` }));
-      cnt = `${s.r + s.a + s.w}/${s.n} done · ${s.r} unaided`;
+      const s = levelStats(l);
+      bar = bar3(s); cnt = `${s.r + s.a + s.w}/${s.n} done · ${s.r} unaided`;
     }
-    path.append(h("a", { class: "step" + (l.book === "closed" ? " closed-zone" : ""), href: "#" + l.key },
+    path.append(h("a", { class: "step" + (l.book === "closed" ? " closed-zone" : ""), href: href(tab, l.key) },
       h("span", { class: "n" }, l.n), h("span", { class: "nm" }, l.name),
       h("span", { class: "book" + (l.book === "closed" ? " closed" : "") }, l.label),
       h("span", { class: "sub" }, l.sub), bar, h("span", { class: "cnt" }, cnt)));
   }
-  wrap.append(h("div", { class: "section-h" }, h("h2", null, "The path"), h("p", null, `${done} of ${totalItems} practice items attempted. Green = right without help, yellow = right with help, red = missed.`)), path);
+  const s = tabStats(tab);
+  wrap.append(h("div", { class: "section-h" }, h("h2", null, "The path"), h("p", null, `${s.r + s.a + s.w} of ${s.n} practice items attempted. Green = right without help, yellow = right with help, red = missed.`)), path);
 
-  const ts = topicStats();
-  const tried = ts.filter((t) => t.tried >= 2);
-  const weakest = tried.slice().sort((a, b) => a.pct - b.pct).slice(0, 3).filter((t) => t.pct < 0.8).map((t) => t.k);
+  const ts = topicStats(tab);
+  const weakest = ts.filter((t) => t.tried >= 2).sort((a, c) => a.pct - c.pct).slice(0, 3).filter((t) => t.pct < 0.8).map((t) => t.k);
   const grid = h("div", { class: "topics" });
   for (const t of ts) {
-    grid.append(h("button", { class: "topic", type: "button", onclick: () => jumpToTopic(t.k), title: `Practise ${t.name}` },
+    grid.append(h("button", { class: "topic", type: "button", onclick: () => jumpToTopic(tab, t.k), title: `Practise ${t.name}` },
       h("span", { class: "tn" }, h("span", null, t.name), weakest.includes(t.k) ? h("span", { class: "focus" }, "Focus") : null),
       h("span", { class: "tb" }, h("i", { style: `width:${Math.round(t.pct * 100)}%` })),
       h("span", { class: "tp" }, t.tried ? `${Math.round(t.pct * 100)}% · ${t.tried}/${t.total}` : `0/${t.total}`)));
   }
-  wrap.append(h("div", { class: "section-h" }, h("h2", null, "Readiness by topic"), h("p", null, "From the course's JavaScript topic list. Click a topic to practise it at the lowest level you haven't finished.")), grid);
-
-  wrap.append(h("div", { class: "howto" },
-    h("div", null, h("h3", null, "Open book first"), h("p", null, "Levels 1–3: have the guides open. Every answer names the guide section (e.g. JS §5.2) so you can read just that part.")),
-    h("div", null, h("h3", null, "Then close the guides"), h("p", null, "Levels 4–5 hide the references. Peeking or taking a hint still counts, but as yellow, so you can see what you really know.")),
-    h("div", null, h("h3", null, "Write before you type"), h("p", null, "For coding, write on paper, then type it in exactly as written, typos included. The tests and course-rule checks show what a grader would catch."))));
-
+  wrap.append(h("div", { class: "section-h" }, h("h2", null, "Readiness by topic"), h("p", null, "From the unit's topic list. Click a topic to practise it at the lowest level you haven't finished.")), grid);
+  const own = allItems(tab).map((q) => q.id);
+  const mockIds = new Set(b.mock.map((m) => m.id));
   wrap.append(h("div", { class: "actions" }, h("span", { class: "spacer" }),
-    confirmButton("Reset all progress", "Erase every answer and score?", "Yes, reset", () => { S = fresh(); save(); render(); }, "ghost")));
+    confirmButton(`Reset ${b.tab} progress`, `Erase your answers and mock scores for ${b.tab}?`, "Yes, reset", () => {
+      for (const id of own) { delete S.items[id]; delete S.peeks[id]; }
+      for (const k of Object.keys(S.answers)) if (own.some((id) => k.endsWith(":" + id))) delete S.answers[k];
+      for (const k of Object.keys(S.drafts)) if (own.some((id) => k.endsWith(":" + id))) delete S.drafts[k];
+      for (const id of mockIds) delete S.mock[id];
+      S.history = S.history.filter((x) => !mockIds.has(x.id));
+      for (const k of Object.keys(S.ui)) if (k.startsWith(tab + "/")) delete S.ui[k];
+      save(); render();
+    }, "ghost")));
 }
-function jumpToTopic(k) {
-  for (const l of LEVELS) {
+function jumpToTopic(tab, k) {
+  for (const l of levelsOf(tab)) {
     if (l.key === "mock") continue;
     const its = l.items.filter((q) => topicsOf(q).includes(k));
     if (its.some((q) => st(q.id) !== "right")) {
-      const u = ui(l.key); u.topic = k; u.todo = true; u.i = 0; save(); VIEW.scrollTop = true; go(l.key); return;
+      const u = ui(tab + "/" + l.key); u.topic = k; u.todo = true; u.i = 0; save(); VIEW.scrollTop = true; go(tab, l.key); return;
     }
   }
-  const u = ui("mcq"); u.topic = k; u.todo = false; u.i = 0; save(); go("mcq");
+  const first = levelsOf(tab)[0];
+  const u = ui(tab + "/" + first.key); u.topic = k; u.todo = false; u.i = 0; save(); go(tab, first.key);
 }
 
 /* ---------------------------------------------------------------- level */
 function filtered(l) {
-  const u = ui(l.key);
+  const u = ui(l.tab + "/" + l.key);
   return l.items.filter((q) => (u.topic === "all" || topicsOf(q).includes(u.topic)) && (!u.todo || st(q.id) !== "right"));
 }
 function renderLevel(wrap, l) {
-  const u = ui(l.key);
+  const u = ui(l.tab + "/" + l.key);
+  const b = bankOf(l.tab); const levels = levelsOf(l.tab);
   wrap.append(h("header", { class: "lvl-head" },
     h("div", { class: "lvl-num", "aria-hidden": "true" }, l.n),
     h("h1", null, l.name, h("span", { class: "book" + (l.book === "closed" ? " closed" : "") }, l.label)),
     h("p", null, l.desc)));
 
-  const topicsHere = TOPIC_KEYS.filter((k) => l.items.some((q) => topicsOf(q).includes(k)));
+  const topicsHere = b.topics.map((t) => t[0]).filter((k) => l.items.some((q) => topicsOf(q).includes(k)));
   const sel = h("select", { id: `app-topic-${l.key}`, onchange: (e) => { u.topic = e.target.value; u.i = 0; save(); render(); } },
-    h("option", { value: "all" }, "All topics"), topicsHere.map((k) => h("option", { value: k }, TOPIC[k])));
+    h("option", { value: "all" }, "All topics"), topicsHere.map((k) => h("option", { value: k }, topicName(l.tab, k))));
   sel.value = topicsHere.includes(u.topic) ? u.topic : "all"; if (sel.value === "all") u.topic = "all";
   const todo = h("input", { type: "checkbox", id: `app-todo-${l.key}`, checked: u.todo, onchange: (e) => { u.todo = e.target.checked; u.i = 0; save(); render(); } });
-  const stats = levelStats(l.key);
+  const stats = levelStats(l);
   wrap.append(h("div", { class: "toolbar" },
     h("div", { class: "filters" }, h("label", { for: sel.id }, "Topic", sel), h("label", { for: todo.id }, todo, "Only ones not yet right")),
     h("div", { class: "tally", html: `<b>${stats.r}</b> right unaided · <b>${stats.a}</b> with help · <b>${stats.w}</b> missed · ${stats.n - stats.r - stats.a - stats.w} to go` })));
 
-  if (l.key === "code") wrap.append(recipe());
+  for (const rc of ((b.recipes || {})[l.key] || [])) wrap.append(recipe(rc));
   const list = filtered(l);
   if (!list.length) {
     wrap.append(h("div", { class: "sheet" }, h("p", null, u.todo ? "Everything in this filter is right. Nice. Clear the filter, or move on to the next level." : "Nothing matches this filter."),
@@ -1012,25 +1495,25 @@ function renderLevel(wrap, l) {
   wrap.append(dots);
 
   const card = h("article", { class: "sheet" });
-  const builders = { mcq: mcqCard, trace: traceCard, fill: fillCard, explain: explainCard, code: codeCard };
+  const builders = { mcq: mcqCard, trace: traceCard, fill: fillCard, explain: explainCard, build: codeCard, code: codeCard };
   builders[l.key](card, q, l, u.i + 1);
   wrap.append(card);
 
+  const next = levels[l.n]; /* l.n is 1-based, so this is the level after l */
   const nav = h("div", { class: "nav-row" },
     h("button", { class: "btn ghost", type: "button", disabled: u.i === 0, onclick: () => { u.i--; save(); VIEW.scrollTop = true; render(); } }, "← Previous"),
     h("span", { class: "pos" }, `${u.i + 1} / ${list.length}`),
     u.i < list.length - 1
       ? h("button", { class: "btn primary", type: "button", onclick: () => { u.i++; save(); VIEW.scrollTop = true; render(); } }, "Next →")
-      : (l.n < 6 ? h("button", { class: "btn pencil", type: "button", onclick: () => { VIEW.scrollTop = true; go(LEVELS[l.n].key); } }, `On to level ${l.n + 1}: ${LEVELS[l.n].name} →`) : h("span")));
+      : (next ? h("button", { class: "btn pencil", type: "button", onclick: () => { VIEW.scrollTop = true; go(l.tab, next.key); } }, `On to level ${next.n}: ${next.name} →`) : h("span")));
   wrap.append(nav);
 }
-function recipe() {
-  return h("details", { class: "recipe" }, h("summary", null, "The problem-solving recipe (JS guide §15)"),
-    h("ol", null, ["HTML with ids", "Write the function", "READ inputs", "CONVERT numbers", "CALCULATE / decide", "OUTPUT", "CLEAR inputs?", "addEventListener"].map((x) => h("li", null, x))));
+function recipe(rc) {
+  return h("details", { class: "recipe" }, h("summary", null, rc.title), h("ol", null, rc.steps.map((x) => h("li", null, x))));
 }
 function metaRow(q, l, n, extra) {
   const s = st(q.id);
-  const row = h("div", { class: "q-meta" }, h("span", { class: "q-num" }, `Q${n}`), topicsOf(q).map((k) => h("span", { class: "chip" }, TOPIC[k])));
+  const row = h("div", { class: "q-meta" }, h("span", { class: "q-num" }, `Q${n}`), topicsOf(q).map((k) => h("span", { class: "chip" }, topicName(l.tab, k))));
   if (q.marks) row.append(h("span", { class: "chip marks" }, `${q.marks} mark${q.marks > 1 ? "s" : ""}`));
   if (q.ref) {
     if (l.book === "open" || S.peeks[q.id]) row.append(h("span", { class: "chip ref" }, `Guide: ${q.ref}`));
@@ -1045,7 +1528,7 @@ function metaRow(q, l, n, extra) {
 function mcqCard(card, q, l, n) {
   const v = VIEW[q.id] || (VIEW[q.id] = {});
   card.append(metaRow(q, l, n), h("div", { class: "q-text", html: q.q }));
-  if (q.code) card.append(codeBlock(q.code));
+  if (q.code) card.append(codeBlock(q.code, q.lang));
   const order = v.order || (v.order = shuffle(q.opts.map((_, i) => i), q.id + ":" + ((S.items[q.id] && S.items[q.id].n) || 0)));
   const opts = h("div", { class: "opts" });
   order.forEach((oi, pos) => {
@@ -1068,8 +1551,10 @@ function mcqCard(card, q, l, n) {
 function cleanLines(s) { return String(s).split("\n").map((x) => x.trim().replace(/\s+/g, " ").replace(/^["'`](.*)["'`]$/, "$1").toLowerCase()).filter((x) => x !== ""); }
 function traceCard(card, q, l, n) {
   const v = VIEW[q.id] || (VIEW[q.id] = { tries: 0 });
-  card.append(metaRow(q, l, n), h("div", { class: "q-text" }, "What does the console show?"));
-  card.append(codeBlock(q.code));
+  card.append(metaRow(q, l, n), h("div", { class: "q-text", html: q.q || "What does the console show?" }));
+  if (q.html) card.append(codeBlock(q.html, "html", "Given HTML"));
+  card.append(serverBlocks(q));
+  card.append(codeBlock(q.code, "js", q.html ? "JavaScript" : null));
   if (q.prompts.length) card.append(h("p", { class: "small", style: "margin:0", html: `When <code>prompt()</code> asks, the user types: ${q.prompts.map((p) => `<samp>${esc(p)}</samp>`).join(" then ")}` }));
   const key = "trace:" + q.id;
   const ta = paperArea({ id: "app-ans-" + q.id, rows: Math.max(3, q.answer.length + 1), "aria-label": "Your answer, one console line per line", value: S.answers[key] || "" }, (val) => { S.answers[key] = val; save(); });
@@ -1109,7 +1594,7 @@ function fillCard(card, q, l, n) {
   const parts = q.tpl.split(/⟦(\d+)⟧/);
   const inputs = [];
   for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 0) { const span = h("span", { html: hlJS(parts[i]) }); pre.append(span); continue; }
+    if (i % 2 === 0) { const span = h("span", { html: hl(parts[i], q.lang) }); pre.append(span); continue; }
     const bi = parseInt(parts[i], 10);
     const width = Math.max(3, ...q.blanks[bi].map((x) => x.length)) + 1;
     const inp = h("input", { type: "text", "aria-label": `Blank ${bi + 1}`, spellcheck: "false", autocomplete: "off", autocapitalize: "off", style: `width:${width}ch`, value: vals[bi] || "" });
@@ -1182,16 +1667,33 @@ function explainCard(card, q, l, n) {
 }
 
 /* ---- level 5 */
+/* the web service a problem talks to: what each URL sends back */
+function serverBlocks(prob) {
+  const out = h("div", { style: "display:flex;flex-direction:column;gap:10px" });
+  for (const [url, r] of Object.entries(prob.xhr || {})) {
+    if (r.show === false) continue;
+    let text;
+    if (r.error) text = "(no response: the request fails with a network error)";
+    else if (typeof r.body === "string") text = r.body;
+    else text = r.preview || JSON.stringify(r.body, null, 2);
+    out.append(codeBlock(text, typeof r.body === "string" && !r.error ? "txt" : "js", `Server reply · GET ${url}${r.status && r.status !== 200 ? " · status " + r.status : ""}`));
+  }
+  return out;
+}
 function givenBlocks(prob) {
   const out = [];
   if (prob.html) out.push(codeBlock(prob.html, "html", "Given HTML"));
+  if (prob.given) out.push(codeBlock(prob.given, "html", "Given HTML (style this)"));
+  if (prob.starter) out.push(codeBlock(prob.starter, prob.lang, "Starter code"));
   if (prob.setup) out.push(codeBlock(prob.setup.code, "js", "Already declared (don't copy it)"));
+  if (prob.xhr) out.push(serverBlocks(prob));
   return out;
 }
-function testResultsView(results) {
+function testResultsView(results, noun) {
+  noun = noun || "tests";
   const box = h("div", { class: "results" });
   const passed = results.filter((r) => r.pass).length; const counted = results.filter((r) => !r.skip).length;
-  box.append(h("div", { class: "feedback " + (passed === counted ? "ok" : "bad") }, h("strong", { class: "lead" }, passed === counted ? `All ${counted} tests pass` : `${passed} of ${counted} tests pass`)));
+  box.append(h("div", { class: "feedback " + (passed === counted ? "ok" : "bad") }, h("strong", { class: "lead" }, passed === counted ? `All ${counted} ${noun} pass` : `${passed} of ${counted} ${noun} pass`)));
   for (const r of results) {
     const t = h("div", { class: "test " + (r.skip ? "skip" : r.pass ? "pass" : "fail") }, h("div", { class: "th" }, h("span", { class: "mark" }, r.skip ? "–" : r.pass ? "✓" : "✗"), h("span", null, r.name)));
     if (r.skip) t.append(h("p", { class: "small muted", style: "margin:4px 0 0 26px" }, "Skipped: your code declares the array itself, so it can't be swapped for different data. On the test, don't copy given data."));
@@ -1210,22 +1712,23 @@ function testResultsView(results) {
 function consoleBox(logs) {
   const b = h("div", { class: "consolebox" });
   if (!logs.length) b.append(h("span", { class: "empty" }, "Nothing logged yet"));
-  for (const l of logs) b.append(h("div", { class: "ln" + (l.e ? " e" : "") }, l.t));
+  for (const l of logs) b.append(h("div", { class: "ln" + (l.e ? " e" : "") + (l.net ? " n" : "") }, l.t));
   return b;
 }
 function codeCard(card, prob, l, n) {
   const v = VIEW[prob.id] || (VIEW[prob.id] = { hints: 0 });
   const key = "code:" + prob.id;
   const used = S.items[prob.id] && S.items[prob.id].help;
-  const levelChip = h("span", { class: "chip" }, prob.level);
+  const levelChip = prob.level ? h("span", { class: "chip" }, prob.level) : null;
   card.append(metaRow(prob, l, n, levelChip));
   const grid = h("div", { class: "code-grid" });
   const left = h("div"); const right = h("div");
   left.append(h("h2", { style: "font-size:30px;text-transform:uppercase" }, prob.title), h("div", { class: "task", html: prob.task }), ...givenBlocks(prob));
   for (let i = 0; i < v.hints; i++) left.append(h("div", { class: "hint", html: `<strong>Hint ${i + 1}.</strong> ` + prob.hints[i] }));
 
-  const ta = paperArea({ id: "app-code-" + prob.id, class: "paper tall", "data-code": "1", "aria-label": "Your code", value: S.drafts[key] || "" }, (val) => { S.drafts[key] = val; save(); });
-  right.append(h("div", null, h("div", { class: "paper-label" }, h("label", { for: ta.id }, "Your JavaScript"), h("span", null, "Paper first, then type it in exactly")), ta));
+  const langName = prob.lang === "html" ? "HTML" : prob.lang === "css" ? "CSS" : "JavaScript";
+  const ta = paperArea({ id: "app-code-" + prob.id, class: "paper tall", "data-code": "1", "aria-label": "Your " + langName, value: S.drafts[key] != null ? S.drafts[key] : (prob.starter || "") }, (val) => { S.drafts[key] = val; save(); });
+  right.append(h("div", null, h("div", { class: "paper-label" }, h("label", { for: ta.id }, "Your " + langName), h("span", null, "Paper first, then type it in exactly")), ta));
 
   const out = h("div", { class: "results" });
   const markHelp = (kind) => { const it = S.items[prob.id] || {}; S.items[prob.id] = Object.assign(it, { help: true, s: it.s }); if (kind === "model" && it.s !== "right") v.sawModel = true; save(); };
@@ -1233,10 +1736,10 @@ function codeCard(card, prob, l, n) {
     out.replaceChildren();
     if (!ta.value.trim()) { out.append(h("div", { class: "feedback info" }, "Write some code first.")); return; }
     if (Runner.mode === "none") { out.append(h("div", { class: "err", html: explainError(new Error("NO_RUNNER")).text })); return; }
-    const warns = lint(ta.value, prob);
+    const warns = lintAny(ta.value, prob);
     if (warns.length) out.append(h("div", { class: "lint" }, h("strong", null, "Course-rule check"), h("ul", null, warns.map((w) => h("li", { html: w })))));
-    const res = runTests(ta.value, prob, testRoot);
-    out.append(testResultsView(res));
+    const res = runAny(ta.value, prob, testRoot);
+    out.append(testResultsView(res, isMarkup(prob) ? "checks" : "tests"));
     const all = res.filter((r) => !r.skip).every((r) => r.pass);
     if (all) {
       const help = v.hints > 0 || (S.items[prob.id] && S.items[prob.id].help) || S.peeks[prob.id];
@@ -1249,6 +1752,15 @@ function codeCard(card, prob, l, n) {
   const preview = h("div");
   const doTry = () => {
     preview.replaceChildren();
+    if (isMarkup(prob)) {
+      const host = h("div"); const notes = h("div", { class: "consolebox", style: "max-height:120px" }, h("span", { class: "empty" }, "Submit the form to see what the browser would do."));
+      host.__onNote = (t) => { notes.querySelector(".empty")?.remove(); notes.append(h("div", { class: "ln n" }, t)); };
+      preview.append(h("div", { class: "browser" }, h("div", { class: "bar" }, h("i"), h("i"), h("i"), h("span", null, "localhost:5173")), host,
+        h("div", { style: "padding:8px 10px;border-top:1px solid var(--line)" }, h("div", { class: "code-label" }, h("span", null, "Browser")), notes)));
+      preview.append(h("p", { class: "small muted", style: "margin:0" }, "Your page with the browser's default styles. Try the controls: click the labels, submit with bad data to see the built-in validation."));
+      mountMarkup(host, prob, ta.value);
+      return;
+    }
     if (VIEW.live) { VIEW.live.done(); VIEW.live = null; }
     const pageRoot = h("div", { class: "page-root" });
     const cons = h("div");
@@ -1260,7 +1772,7 @@ function codeCard(card, prob, l, n) {
       if (VIEW.live) VIEW.live.done();
       v.prompts = promptsInput.value;
       const answers = promptsInput.value.trim() === "" ? [] : promptsInput.value.split(",").map((x) => x.trim());
-      handle = Runner.start(ta.value, { root: pageRoot, html: prob.html, setup, prompts: answers, exports: prob.exports, onLog: () => refreshConsole() });
+      handle = Runner.start(ta.value, { root: pageRoot, html: prob.html, setup, prompts: answers, exports: prob.exports, xhr: prob.xhr, live: true, onLog: () => refreshConsole() });
       VIEW.live = handle; refreshConsole();
     };
     if (!prob.html) preview.append(h("div", { class: "prompt-row" }, h("label", { for: promptsInput.id }, "prompt() answers, in order:"), promptsInput, h("button", { class: "btn", type: "button", onclick: run }, "Run again")));
@@ -1277,12 +1789,12 @@ function codeCard(card, prob, l, n) {
   const modelBox = h("div");
   const showModel = () => {
     markHelp("model");
-    modelBox.replaceChildren(h("div", { class: "model" }, h("div", { class: "model-h" }, "Model answer"), codeBlock(prob.model), prob.note ? h("p", { class: "small", html: prob.note, style: "margin:8px 0 0" }) : null));
+    modelBox.replaceChildren(h("div", { class: "model" }, h("div", { class: "model-h" }, "Model answer"), codeBlock(prob.model, prob.lang), prob.note ? h("p", { class: "small", html: prob.note, style: "margin:8px 0 0" }) : null));
     showRubric();
   };
   right.append(h("div", { class: "actions" },
-    h("button", { class: "btn primary", type: "button", onclick: doTests }, "Run the tests"),
-    h("button", { class: "btn", type: "button", onclick: doTry }, prob.html ? "Try my page" : "Run my code"),
+    h("button", { class: "btn primary", type: "button", onclick: doTests }, isMarkup(prob) ? "Run the checks" : "Run the tests"),
+    h("button", { class: "btn", type: "button", onclick: doTry }, isMarkup(prob) ? "Preview my page" : prob.html ? "Try my page" : "Run my code"),
     v.hints < prob.hints.length ? h("button", { class: "btn ghost", type: "button", onclick: () => { v.hints++; markHelp("hint"); render(); } }, `Hint ${v.hints + 1} of ${prob.hints.length}`) : null,
     confirmButton("Model answer", "Seeing it counts as help.", "Show it", showModel, "ghost")));
   right.append(out, preview, modelBox, rubricBox);
@@ -1292,25 +1804,25 @@ function codeCard(card, prob, l, n) {
 }
 
 /* ---------------------------------------------------------------- mock */
-const MOCK_MS = 60 * 60 * 1000;
 let timerInt = null;
+const mockMs = (m) => (m.minutes || 60) * 60 * 1000;
 function mockMax(m) { return m.theory.reduce((a, q) => a + q.marks, 0) + m.coding.reduce((a, q) => a + q.marks, 0); }
-function renderMock(wrap) {
+function renderMock(wrap, tab, l) {
   clearInterval(timerInt);
-  const l = LV.mock;
-  const activeId = Object.keys(S.mock).find((k) => S.mock[k] && !S.mock[k].submitted);
-  const gradingId = VIEW.mockGrade;
-  if (activeId) return mockSitting(wrap, BANK.mock.find((m) => m.id === activeId));
-  if (gradingId) return mockGrading(wrap, BANK.mock.find((m) => m.id === gradingId));
+  const mocks = bankOf(tab).mock;
+  const activeId = Object.keys(S.mock).find((k) => S.mock[k] && !S.mock[k].submitted && mocks.some((m) => m.id === k));
+  const gradingId = mocks.some((m) => m.id === VIEW.mockGrade) ? VIEW.mockGrade : null;
+  if (activeId) return mockSitting(wrap, mocks.find((m) => m.id === activeId));
+  if (gradingId) return mockGrading(wrap, mocks.find((m) => m.id === gradingId), l);
   wrap.append(h("header", { class: "lvl-head" }, h("div", { class: "lvl-num", "aria-hidden": "true" }, l.n), h("h1", null, l.name, h("span", { class: "book closed" }, l.label)), h("p", null, l.desc)));
   const pick = h("div", { class: "mock-pick" });
-  for (const m of BANK.mock) {
+  for (const m of mocks) {
     const hist = S.history.filter((x) => x.id === m.id);
     const done = S.mock[m.id] && S.mock[m.id].submitted;
     pick.append(h("section", { class: "cover" },
       h("h2", null, m.title),
       h("dl", { class: "rows" },
-        h("dt", null, "Time"), h("dd", null, "60 minutes, starts when you press Start"),
+        h("dt", null, "Time"), h("dd", null, `${m.minutes || 60} minutes, starts when you press Start`),
         h("dt", null, "Part A"), h("dd", null, `Theory: ${m.theory.length} questions, ${m.theory.reduce((a, q) => a + q.marks, 0)} marks`),
         h("dt", null, "Part B"), h("dd", null, `Coding: ${m.coding.length} problems, ${m.coding.reduce((a, q) => a + q.marks, 0)} marks`),
         h("dt", null, "Total"), h("dd", null, `${mockMax(m)} marks`)),
@@ -1329,7 +1841,7 @@ function mockSitting(wrap, m) {
   const sit = S.mock[m.id];
   const clock = h("span", { class: "clock" });
   const tick = () => {
-    const left = MOCK_MS - (Date.now() - sit.start);
+    const left = mockMs(m) - (Date.now() - sit.start);
     clock.textContent = fmtClock(left); clock.classList.toggle("low", left < 5 * 60 * 1000);
     if (left <= 0) { clearInterval(timerInt); submit(true); }
   };
@@ -1345,13 +1857,13 @@ function mockSitting(wrap, m) {
   });
   wrap.append(h("div", { class: "part-h" }, "Part B: Coding", h("small", null, `${m.coding.reduce((a, q) => a + q.marks, 0)} marks`)));
   m.coding.forEach((q, i) => {
-    const ta = paperArea({ id: "app-mock-" + q.id, class: "paper tall", "data-code": "1", "aria-label": `Answer B${i + 1}`, value: sit.answers[q.id] || "" }, (val) => { sit.answers[q.id] = val; save(); });
-    wrap.append(h("article", { class: "sheet" }, h("div", { class: "q-meta" }, h("span", { class: "q-num" }, `B${i + 1}`), h("span", { class: "chip marks" }, `${q.marks} marks`)),
+    const ta = paperArea({ id: "app-mock-" + q.id, class: "paper tall", "data-code": "1", "aria-label": `Answer B${i + 1}`, value: sit.answers[q.id] != null ? sit.answers[q.id] : (q.starter || "") }, (val) => { sit.answers[q.id] = val; save(); });
+    wrap.append(h("article", { class: "sheet" }, h("div", { class: "q-meta" }, h("span", { class: "q-num" }, `B${i + 1}`), h("span", { class: "chip marks" }, `${q.marks} marks`), h("span", { class: "chip" }, q.lang === "html" ? "HTML" : q.lang === "css" ? "CSS" : "JavaScript")),
       h("h2", { style: "font-size:26px;text-transform:uppercase" }, q.title), h("div", { class: "task", html: q.task }), ...givenBlocks(q), ta));
   });
   wrap.append(h("div", { class: "actions" }, h("span", { class: "spacer" }), confirmButton("Hand it in", "Hand in now?", "Yes, hand in", () => submit(false), "primary")));
 }
-function mockGrading(wrap, m) {
+function mockGrading(wrap, m, l) {
   const sit = S.mock[m.id];
   sit.grade = sit.grade || { theory: {}, rubric: {} };
   const g = sit.grade;
@@ -1365,9 +1877,9 @@ function mockGrading(wrap, m) {
     return { a, b, all: a + b };
   };
   const upd = () => { const t = total(); big.textContent = `${t.all} / ${max}`; parts.textContent = `Part A ${t.a}/${m.theory.reduce((x, q) => x + q.marks, 0)} · Part B ${t.b}/${m.coding.reduce((x, q) => x + q.marks, 0)}`; save(); };
-  const used = Math.min(MOCK_MS, (sit.submitted || Date.now()) - sit.start);
-  wrap.append(h("header", { class: "lvl-head" }, h("div", { class: "lvl-num", "aria-hidden": "true" }, "6"), h("h1", null, `${m.title}: marking`),
-    h("p", null, `${sit.timeUp ? "Time ran out. " : ""}You used ${fmtClock(used)} of 60:00. Coding answers have been run against the tests; tick the marks you earned, like a grader would.`)));
+  const used = Math.min(mockMs(m), (sit.submitted || Date.now()) - sit.start);
+  wrap.append(h("header", { class: "lvl-head" }, h("div", { class: "lvl-num", "aria-hidden": "true" }, l.n), h("h1", null, `${m.title}: marking`),
+    h("p", null, `${sit.timeUp ? "Time ran out. " : ""}You used ${fmtClock(used)} of ${fmtClock(mockMs(m))}. Coding answers have been run against the tests; tick the marks you earned, like a grader would.`)));
   wrap.append(h("div", { class: "totals" }, h("div", null, big, h("div", { class: "lbl" }, "Your mark")), parts));
 
   wrap.append(h("div", { class: "part-h" }, "Part A: Theory"));
@@ -1388,15 +1900,15 @@ function mockGrading(wrap, m) {
     const sheet = h("article", { class: "sheet" }, h("div", { class: "q-meta" }, h("span", { class: "q-num" }, `B${i + 1}`), h("span", { class: "chip marks" }, `${q.marks} marks`)),
       h("h2", { style: "font-size:26px;text-transform:uppercase" }, q.title), h("details", null, h("summary", { class: "small muted" }, "Show the question again"), h("div", { class: "task", html: q.task }), ...givenBlocks(q)));
     const grid = h("div", { class: "code-grid" });
-    const left = h("div", null, h("div", { class: "code-label" }, h("span", null, "Your answer")), code.trim() ? codeBlock(code) : h("p", { class: "muted" }, "(blank)"));
-    if (code.trim() && Runner.mode !== "none") {
-      const warns = lint(code, q);
+    const left = h("div", null, h("div", { class: "code-label" }, h("span", null, "Your answer")), code.trim() ? codeBlock(code, q.lang) : h("p", { class: "muted" }, "(blank)"));
+    if (code.trim() && (isMarkup(q) || Runner.mode !== "none")) {
+      const warns = lintAny(code, q);
       if (warns.length) left.append(h("div", { class: "lint" }, h("strong", null, "Course-rule check"), h("ul", null, warns.map((w) => h("li", { html: w })))));
-      left.append(testResultsView(runTests(code, q, testRoot)));
+      left.append(testResultsView(runAny(code, q, testRoot), isMarkup(q) ? "checks" : "tests"));
     }
     const ul = h("ul", { class: "rubric" });
     q.rubric.forEach((r, k) => ul.append(h("li", null, h("label", null, h("input", { type: "checkbox", checked: g.rubric[q.id][k], onchange: (e) => { g.rubric[q.id][k] = e.target.checked; upd(); } }), h("span", null, r.t), h("span", { class: "m", style: "font:600 12px/1.6 var(--mono);color:var(--muted)" }, `${r.m}`)))));
-    const right = h("div", null, h("div", { class: "model" }, h("div", { class: "model-h" }, "Marking scheme"), ul), h("div", { class: "model" }, h("div", { class: "model-h" }, "Model answer"), codeBlock(q.model)));
+    const right = h("div", null, h("div", { class: "model" }, h("div", { class: "model-h" }, "Marking scheme"), ul), h("div", { class: "model" }, h("div", { class: "model-h" }, "Model answer"), codeBlock(q.model, q.lang)));
     grid.append(left, right); sheet.append(grid); wrap.append(sheet);
   });
   upd();
@@ -1413,24 +1925,44 @@ function mockGrading(wrap, m) {
 
 /* ================================================================== SELF-TEST (used to verify the answer keys) */
 window.__selfTest = () => {
-  const report = { runner: Runner.mode, trace: [], code: [], lint: [] };
+  const report = { runner: Runner.mode, trace: [], code: [], lint: [], structure: [] };
   const scratch = h("div"); document.body.append(scratch); scratch.className = "test-root";
-  for (const q of BANK.trace) {
-    const hd = Runner.start(q.code, { root: scratch, prompts: q.prompts }); hd.done();
-    const got = hd.logs.map((x) => x.t);
-    if (JSON.stringify(got) !== JSON.stringify(q.answer) || hd.errors.length) report.trace.push({ id: q.id, got, want: q.answer, err: hd.errors.map(String) });
+  const seen = new Set();
+  for (const tab of TABS) {
+    const b = bankOf(tab); const keys = new Set(b.topics.map((t) => t[0]));
+    const items = [...allItems(tab), ...b.mock.flatMap((m) => [...m.theory, ...m.coding])];
+    for (const q of items) {
+      const bad = (msg) => report.structure.push({ tab, id: q.id, msg });
+      if (!q.id) { bad("missing id"); continue; }
+      if (seen.has(q.id)) bad("duplicate id"); seen.add(q.id);
+      if (q.topic != null && !topicsOf(q).every((k) => keys.has(k))) bad("unknown topic " + JSON.stringify(q.topic));
+      if (q.opts && (q.opts.length !== 4 || !(q.a >= 0 && q.a < 4))) bad("mcq needs 4 options and a valid answer index");
+      if (q.tpl && (q.tpl.match(/⟦\d+⟧/g) || []).length !== q.blanks.length) bad("fill: blank count doesn't match tpl");
+      if (q.points && q.marks && q.points.length !== q.marks) bad("explain: marks should equal the number of points");
+      if (Array.isArray(q.rubric) && q.rubric.length && typeof q.rubric[0] === "object" && q.marks && q.rubric.reduce((a, r) => a + r.m, 0) !== q.marks) bad("mock coding: rubric marks don't add up to marks");
+    }
+    for (const m of b.mock) { if (seen.has(m.id)) report.structure.push({ tab, id: m.id, msg: "duplicate mock id" }); seen.add(m.id); }
+    for (const q of b.trace) {
+      const hd = Runner.start(q.code, { root: scratch, prompts: q.prompts || [], html: q.html, xhr: q.xhr });
+      hd.flush(); hd.done();
+      const got = hd.logs.filter((x) => !x.net).map((x) => x.t);
+      if (JSON.stringify(got) !== JSON.stringify(q.answer) || hd.errors.length) report.trace.push({ id: q.id, got, want: q.answer, err: hd.errors.map(String) });
+    }
   }
-  const probs = [...BANK.code, ...BANK.mock.flatMap((m) => m.coding)];
-  for (const p of probs) {
-    const res = runTests(p.model, p, testRoot);
+  for (const p of allProblems()) {
+    const res = runAny(p.model, p, testRoot);
     const bad = res.filter((r) => !r.skip && !r.pass);
     if (bad.length) report.code.push({ id: p.id, bad: bad.map((b) => ({ name: b.name, items: b.items.filter((x) => !x[0]).map((x) => x[1]), errors: b.errors.map((e) => e.raw) })) });
-    const w = lint(p.model, p); if (w.length) report.lint.push({ id: p.id, w });
+    const w = lintAny(p.model, p); if (w.length) report.lint.push({ id: p.id, w });
   }
   scratch.remove();
   return report;
 };
-window.__runTestsFor = (id, code) => { const p = [...BANK.code, ...BANK.mock.flatMap((m) => m.coding)].find((x) => x.id === id); return { lint: lint(code, p), res: runTests(code, p, testRoot).map((r) => ({ name: r.name, pass: r.pass, skip: !!r.skip, items: r.items.filter((x) => !x[0]).map((x) => x[1]), errors: r.errors.map((e) => e.text) })) }; };
+window.__runTestsFor = (id, code) => {
+  const p = allProblems().find((x) => x.id === id);
+  if (!p) return "No problem with id " + id;
+  return { lint: lintAny(code, p), res: runAny(code, p, testRoot).map((r) => ({ name: r.name, pass: r.pass, skip: !!r.skip, items: r.items.filter((x) => !x[0]).map((x) => x[1]), errors: r.errors.map((e) => e.text) })) };
+};
 
 /* ================================================================== BOOT */
 function start(data) {
@@ -1438,8 +1970,17 @@ function start(data) {
   S = Object.assign(fresh(), saved || {});
   main = document.getElementById("app-main");
   testRoot = document.getElementById("app-test-root");
-  window.addEventListener("hashchange", () => { if (VIEW.live) { VIEW.live.done(); VIEW.live = null; } VIEW.mockGrade = route() === "mock" ? VIEW.mockGrade : null; VIEW.scrollTop = true; render(); });
+  window.addEventListener("hashchange", () => { if (VIEW.live) { VIEW.live.done(); VIEW.live = null; } VIEW.mockGrade = route().level === "mock" ? VIEW.mockGrade : null; VIEW.scrollTop = true; render(); });
+  /* light / dark toggle (defaults to the system setting) */
+  const themeBtn = document.getElementById("app-theme");
+  const applyTheme = (t) => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); };
+  const isDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) { /* storage unavailable */ }
+  themeBtn.textContent = isDark() ? "☀" : "☾";
+  themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; applyTheme(t); themeBtn.textContent = t === "dark" ? "☀" : "☾"; try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ } });
   render();
+  /* headless check: open index.html?selftest to get the __selfTest() report in <pre id="selftest"> */
+  if (/[?&]selftest\b/.test(location.search)) document.body.append(h("pre", { id: "selftest" }, JSON.stringify(window.__selfTest(), null, 1)));
 }
 start();
 </script>
