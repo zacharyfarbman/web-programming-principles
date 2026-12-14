@@ -52,16 +52,16 @@ The suggested order is **HTML → CSS → JavaScript → Forms → Validation �
 
 ## Study guides
 
-Click a guide to read or download the PDF.
+Click a guide to read or download the PDF. Every guide also comes in a **dark mode** version for reading on screen at night (🌙 column).
 
-| # | Guide | Covers | Pages | Self-test Qs |
-|:-:|---|---|:-:|:-:|
-| 1 | 🟧 **[HTML](guides/01-html.pdf)** | Page anatomy, tags & attributes, nesting, text, links, lists, images, tables, nav menus, hero sections, cards, semantic tags vs `div`/`span`, form inputs | 16 | 22 |
-| 2 | 🟦 **[CSS](guides/02-css.pdf)** | Linking CSS, selectors, text & colour, units, the box model, everyday styling recipes, **Flexbox** (with diagrams of every `justify-content` / `align-items` value) | 15 | 20 |
-| 3 | 🟨 **[JavaScript](guides/03-javascript.pdf)** | Node/npm/Vite, `const`/`let`, data types, `prompt` & `parseInt`/`parseFloat`, conditionals, loops, objects, arrays, **arrays of objects**, functions, scope, `querySelector`, events, reading input & writing output, plus test-style practice problems | 27 | 44 |
-| 4 | 🟥 **[Forms & CSS](guides/04-forms.pdf)** | `<form>` `action`/`method` (GET vs POST), every `<input>` type, radio groups & checkboxes, `select`/`textarea`/`button`, `datalist`, labels & `fieldset`, styling forms with `box-sizing` and `inline-block`, **attribute selectors**, combinators and form pseudo-classes | 21 | 43 |
-| 5 | 🟩 **[Client-side Validation](guides/05-validation.pdf)** | HTML5 validation by type, `required` / `min` / `max` / `step` / `pattern` (with a regex table), `:valid`/`:invalid`, reading fields in JavaScript, the **`submit` event** (`return false` vs `preventDefault()`), showing error messages, two worked examples | 18 | 31 |
-| 6 | 🟫 **[AJAX & JSON](guides/06-ajax-json.pdf)** | Asynchronous code, **XMLHttpRequest** step by step, `onload` / `onerror` / `window.onload`, JSON vs XML, `JSON.stringify` / `JSON.parse` with `try…catch`, building the page from data, the Dog API and JSONPlaceholder examples, same-origin & CORS, fetch / SSE / WebSockets | 21 | 40 |
+| # | Guide | 🌙 | Covers | Pages | Self-test Qs |
+|:-:|---|:-:|---|:-:|:-:|
+| 1 | 🟧 **[HTML](guides/01-html.pdf)** | [dark](guides/dark/01-html.pdf) | Page anatomy, tags & attributes, nesting, text, links, lists, images, tables, nav menus, hero sections, cards, semantic tags vs `div`/`span`, form inputs | 16 | 22 |
+| 2 | 🟦 **[CSS](guides/02-css.pdf)** | [dark](guides/dark/02-css.pdf) | Linking CSS, selectors, text & colour, units, the box model, everyday styling recipes, **Flexbox** (with diagrams of every `justify-content` / `align-items` value) | 15 | 20 |
+| 3 | 🟨 **[JavaScript](guides/03-javascript.pdf)** | [dark](guides/dark/03-javascript.pdf) | Node/npm/Vite, `const`/`let`, data types, `prompt` & `parseInt`/`parseFloat`, conditionals, loops, objects, arrays, **arrays of objects**, functions, scope, `querySelector`, events, reading input & writing output, plus test-style practice problems | 28 | 44 |
+| 4 | 🟥 **[Forms & CSS](guides/04-forms.pdf)** | [dark](guides/dark/04-forms.pdf) | `<form>` `action`/`method` (GET vs POST), every `<input>` type, radio groups & checkboxes, `select`/`textarea`/`button`, `datalist`, labels & `fieldset`, styling forms with `box-sizing` and `inline-block`, **attribute selectors**, combinators and form pseudo-classes | 22 | 43 |
+| 5 | 🟩 **[Client-side Validation](guides/05-validation.pdf)** | [dark](guides/dark/05-validation.pdf) | HTML5 validation by type, `required` / `min` / `max` / `step` / `pattern` (with a regex table), `:valid`/`:invalid`, reading fields in JavaScript, the **`submit` event** (`return false` vs `preventDefault()`), showing error messages, two worked examples | 18 | 31 |
+| 6 | 🟫 **[AJAX & JSON](guides/06-ajax-json.pdf)** | [dark](guides/dark/06-ajax-json.pdf) | Asynchronous code, **XMLHttpRequest** step by step, `onload` / `onerror` / `window.onload`, JSON vs XML, `JSON.stringify` / `JSON.parse` with `try…catch`, building the page from data, the Dog API and JSONPlaceholder examples, same-origin & CORS, fetch / SSE / WebSockets | 21 | 40 |
 
 <p align="center">
   <img src="docs/images/guide-page-javascript.png" alt="A sample page from the JavaScript guide: a code block, a 'common trap' box and a self-test" width="560">
@@ -112,8 +112,10 @@ web-programming-principles/
 │   ├── 04-forms.pdf
 │   ├── 05-validation.pdf
 │   ├── 06-ajax-json.pdf
+│   ├── dark/                  ← the same six guides in dark mode
 │   └── src/                   ← Typst sources (edit these, then rebuild)
-│       ├── template.typ       ← shared layout: callouts, code blocks, self-tests, answer key
+│       ├── template.typ       ← shared layout and light/dark colours: callouts, code blocks, self-tests, answer key
+│       ├── code-dark.tmTheme  ← syntax colours for the dark guides
 │       ├── 01-html.typ
 │       ├── 02-css.typ
 │       ├── 03-javascript.typ
@@ -126,7 +128,7 @@ web-programming-principles/
 │       ├── javascript.js
 │       └── forms-data.js
 ├── scripts/
-│   └── build-guides.sh        ← compiles every guide in guides/src/ to guides/*.pdf
+│   └── build-guides.sh        ← compiles every guide in guides/src/ to guides/*.pdf and guides/dark/*.pdf
 ├── docs/images/               ← screenshots used in this README
 ├── CONTRIBUTING.md            ← how to add guides and questions
 └── LICENSE
@@ -142,20 +144,20 @@ brew install typst                 # macOS
 winget install --id Typst.Typst    # Windows
 # Linux and other options: https://typst.app/open-source/#download
 
-# 2. Build every guide into guides/*.pdf
+# 2. Build every guide into guides/*.pdf, plus dark copies in guides/dark/
 ./scripts/build-guides.sh
 
 # ...or just one
 ./scripts/build-guides.sh 02-css
 ```
 
-While editing, `typst watch guides/src/02-css.typ guides/02-css.pdf --root guides/src` rebuilds the PDF every time you save.
+While editing, `typst watch guides/src/02-css.typ guides/02-css.pdf --root guides/src` rebuilds the PDF every time you save. Add `--input theme=dark` to preview the dark version.
 
 ## Contributing
 
 Corrections, new questions and new guides are welcome. As the course goes on, new topics slot straight in:
 
-- **New study guide:** add `guides/src/07-topic.typ`, run the build script, and add a row to the [Study guides](#study-guides) table.
+- **New study guide:** add `guides/src/07-topic.typ`, run the build script (it makes the light and dark PDFs), and add a row to the [Study guides](#study-guides) table.
 - **New trainer questions:** add entries to the unit's file in `trainer/banks/`, then run `__selfTest()` in the browser console to check them.
 - **New unit:** add a bank file that calls `WPP.addBank(…)`, and it gets its own tab.
 

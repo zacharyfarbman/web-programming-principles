@@ -24,6 +24,41 @@
 #let c-cobalt-deep = rgb("#3e7552")   // Cobalt Green, deepened for text and banners
 #let c-ochre = rgb("#8a7424")         // Pale Lemon Yellow, deepened for text
 
+// ---------------------------------------------------------------------
+// Light or dark theme
+//   typst compile --input theme=dark ...   (the build script makes both)
+// Banners keep the deep Wada colours with white text in both themes. In dark
+// mode, accent-coloured text, rules and tints switch to a brighter partner of
+// each colour so they stay readable on the dark page.
+// ---------------------------------------------------------------------
+#let dark = sys.inputs.at("theme", default: "light") == "dark"
+#let pick(light, dark-value) = if dark { dark-value } else { light }
+
+#let c-page = pick(white, rgb("#1c1d18"))      // warm near-black, a shade of Lincoln Green
+#let c-ink = pick(luma(0%), rgb("#e6e2d2"))   // luma(0%) is Typst's default black       // body text
+#let c-heading = pick(rgb("#111827"), rgb("#f4efdc"))
+#let c-muted = pick(rgb("#6b7280"), rgb("#a3a091"))
+#let c-rule = pick(rgb("#d1d5db"), rgb("#46473c"))
+#let c-zebra = pick(rgb("#fafafa"), rgb("#22231d"))
+#let c-inline-bg = pick(rgb("#eef1f4"), rgb("#31322a"))
+#let c-code-edge = pick(rgb("#e5e7eb"), rgb("#393a30"))
+
+// the bright partner of each accent, used for text and lines on the dark page
+#let bright-of = (
+  (wada-lake.to-hex()): rgb("#e3a8ad"),
+  (wada-lincoln.to-hex()): rgb("#c8cc8a"),
+  (c-cobalt-deep.to-hex()): wada-cobalt,
+  (c-ochre.to-hex()): rgb("#f0d985"),
+)
+#let bright(c) = bright-of.at(c.to-hex(), default: c.lighten(45%))
+// accent-coloured text: darkened a little on white, the bright partner on dark
+#let ink(c, amount: 0%) = if dark { bright(c) } else { c.darken(amount) }
+// a pale wash of an accent (boxes, header rows): lighten() on white, a mix into the page on dark
+#let tint(c, amount) = if dark {
+  let share = calc.min(100%, (100% - amount) * 1.8)
+  color.mix((bright(c), share), (c-page, 100% - share))
+} else { c.lighten(amount) }
+
 #let c-html = wada-lake
 #let c-css = c-cobalt-deep
 #let c-js = wada-lincoln
@@ -31,16 +66,16 @@
 #let c-trap = wada-lake
 #let c-tip = c-cobalt-deep
 #let c-mem = c-ochre
-#let c-code-bg = rgb("#fcfaf0")
+#let c-code-bg = pick(rgb("#fcfaf0"), rgb("#25261f"))
 
 #let lang-info = (
   html: ("HTML", c-html),
   css: ("CSS", c-css),
   js: ("JAVASCRIPT", c-js),
   javascript: ("JAVASCRIPT", c-js),
-  bash: ("TERMINAL", rgb("#374151")),
-  sh: ("TERMINAL", rgb("#374151")),
-  txt: ("OUTPUT", rgb("#6b7280")),
+  bash: ("TERMINAL", pick(rgb("#374151"), rgb("#8c8a7c"))),
+  sh: ("TERMINAL", pick(rgb("#374151"), rgb("#8c8a7c"))),
+  txt: ("OUTPUT", c-muted),
 )
 
 // ---------------------------------------------------------------------
@@ -49,14 +84,14 @@
 #let callout(title, color, body) = block(
   width: 100%,
   breakable: false,
-  fill: color.lighten(92%),
-  stroke: (left: 3pt + color),
+  fill: tint(color, 92%),
+  stroke: (left: 3pt + ink(color)),
   inset: (x: 12pt, y: 9pt),
   radius: (right: 4pt),
   above: 12pt,
   below: 12pt,
 )[
-  #text(font: sans, weight: "bold", size: 8.5pt, fill: color.darken(15%), tracking: 0.5pt, upper(title))
+  #text(font: sans, weight: "bold", size: 8.5pt, fill: ink(color, amount: 15%), tracking: 0.5pt, upper(title))
   #v(-3pt)
   #body
 ]
@@ -89,7 +124,7 @@
     block(breakable: false, below: 11pt, grid(
       columns: (24pt, 1fr),
       column-gutter: 4pt,
-      text(font: sans, weight: "bold", fill: c-mem)[Q#n],
+      text(font: sans, weight: "bold", fill: ink(c-mem))[Q#n],
       question,
     ))
   }
@@ -98,16 +133,16 @@
 #let selftest(body) = block(
   width: 100%,
   breakable: false,   // keep the header with its questions
-  stroke: 1pt + c-mem.lighten(55%),
+  stroke: 1pt + tint(c-mem, 55%),
   radius: 6pt,
   inset: (x: 13pt, y: 11pt),
-  fill: wada-lemon.lighten(72%),
+  fill: pick(wada-lemon.lighten(72%), tint(c-mem, 93%)),
   above: 16pt,
   below: 16pt,
 )[
-  #text(font: sans, weight: "bold", size: 9.5pt, fill: c-mem)[✎ SELF-TEST]
+  #text(font: sans, weight: "bold", size: 9.5pt, fill: ink(c-mem))[✎ SELF-TEST]
   #h(6pt)
-  #text(font: sans, size: 8pt, fill: rgb("#6b7280"))[Cover the section above. Answer on paper, from memory, then check the answer key.]
+  #text(font: sans, size: 8pt, fill: c-muted)[Cover the section above. Answer on paper, from memory, then check the answer key.]
   #v(5pt)
   #body
 ]
@@ -115,7 +150,7 @@
 #let answer-key() = {
   pagebreak()
   heading(numbering: none)[Answer key]
-  text(size: 9pt, fill: rgb("#6b7280"))[Mark each one ✓ or ✗. Re-read only the sections behind the ✗s, then redo those questions tomorrow.]
+  text(size: 9pt, fill: c-muted)[Mark each one ✓ or ✗. Re-read only the sections behind the ✗s, then redo those questions tomorrow.]
   v(6pt)
   set par(justify: false)
   context {
@@ -123,9 +158,9 @@
       block(breakable: false, below: 13pt, grid(
         columns: (26pt, 1fr),
         column-gutter: 4pt,
-        text(font: sans, weight: "bold", fill: c-mem)[Q#n],
+        text(font: sans, weight: "bold", fill: ink(c-mem))[Q#n],
         [
-          #block(below: 5pt, text(size: 8.5pt, fill: rgb("#6b7280"), question))
+          #block(below: 5pt, text(size: 8.5pt, fill: c-muted, question))
           #answer
         ],
       ))
@@ -140,54 +175,57 @@
 #let compare(wrong, right, wrong-label: "✗ Wrong", right-label: "✓ Right") = grid(
   columns: (1fr, 1fr),
   column-gutter: 10pt,
-  [#text(font: sans, weight: "bold", size: 8.5pt, fill: c-trap)[#wrong-label] #wrong],
-  [#text(font: sans, weight: "bold", size: 8.5pt, fill: c-tip)[#right-label] #right],
+  [#text(font: sans, weight: "bold", size: 8.5pt, fill: ink(c-trap))[#wrong-label] #wrong],
+  [#text(font: sans, weight: "bold", size: 8.5pt, fill: ink(c-tip))[#right-label] #right],
 )
 
 // a horizontal chain of steps:  A → B → C
 #let flow(..steps, color: c-js) = {
   let s = steps.pos().map(st => box(
-    fill: color.lighten(88%),
-    stroke: 0.8pt + color.lighten(30%),
+    fill: tint(color, 88%),
+    stroke: 0.8pt + pick(color.lighten(30%), tint(color, 50%)),
     radius: 4pt,
     inset: (x: 6pt, y: 5pt),
     text(font: sans, size: 8pt, st),
   ))
-  block(width: 100%, above: 10pt, below: 10pt, align(center, s.join(text(fill: color, weight: "bold")[ → ])))
+  block(width: 100%, above: 10pt, below: 10pt, align(center, s.join(text(fill: ink(color), weight: "bold")[ → ])))
 }
 
 // ---------------------------------------------------------------------
 // Main document function
 // ---------------------------------------------------------------------
 #let guide(title: "", subtitle: "", accent: c-key, intro: none, body) = {
-  set document(title: "Web Programming Principles: " + title + " Study Guide")
+  set document(title: "Web Programming Principles: " + title + " Study Guide" + if dark { " (dark)" } else { "" })
   set page(
     paper: "us-letter",
+    fill: if dark { c-page } else { auto },   // light: Typst's default page
     margin: (x: 2cm, top: 2.3cm, bottom: 2cm),
     header: context {
       if here().page() > 1 {
-        set text(font: sans, size: 8pt, fill: rgb("#6b7280"))
+        set text(font: sans, size: 8pt, fill: c-muted)
         [#title #h(1fr) Web Programming Principles]
         v(-5pt)
-        line(length: 100%, stroke: 0.5pt + accent.lighten(50%))
+        line(length: 100%, stroke: 0.5pt + tint(accent, 50%))
       }
     },
     footer: context {
-      set text(font: sans, size: 8pt, fill: rgb("#6b7280"))
+      set text(font: sans, size: 8pt, fill: c-muted)
       align(center, counter(page).display())
     },
   )
-  set text(font: serif, size: 10.5pt, lang: "en")
+  set text(font: serif, size: 10.5pt, lang: "en", fill: c-ink)
   set par(justify: true, leading: 0.64em, spacing: 0.95em)
-  set list(marker: text(fill: accent)[•], indent: 4pt)
+  set list(marker: text(fill: ink(accent))[•], indent: 4pt)
   set enum(indent: 4pt)
 
   // ---- code ----
   show raw: set text(font: mono, ligatures: false, features: (calt: 0))
+  // syntax colours: Typst's built-in theme on white, a matching dark theme on dark
+  set raw(theme: "code-dark.tmTheme") if dark
   // inline code: a highlight rather than a box, so a long snippet can wrap
   // at its spaces instead of running past the edge of a table cell
   show raw.where(block: false): it => highlight(
-    fill: rgb("#eef1f4"),
+    fill: c-inline-bg,
     top-edge: "ascender",
     bottom-edge: "descender",
     extent: 0.5pt,
@@ -201,8 +239,8 @@
   // wrapping mid-attribute; past the minimum size it wraps as usual.
   show raw.where(block: true): it => layout(region => {
     let lang = if it.lang == none { "" } else { it.lang }
-    let (label, color) = lang-info.at(lang, default: ("CODE", rgb("#6b7280")))
-    let tag = text(font: sans, size: 6.5pt, weight: "bold", fill: color, tracking: 0.6pt, label)
+    let (label, color) = lang-info.at(lang, default: ("CODE", c-muted))
+    let tag = text(font: sans, size: 6.5pt, weight: "bold", fill: ink(color), tracking: 0.6pt, label)
     let (pad-l, pad-r) = (11pt, 10pt)
     let room = region.width - pad-l - pad-r
     let base = 8.6pt
@@ -217,7 +255,7 @@
       width: 100%,
       breakable: it.lines.len() > 45,
       fill: c-code-bg,
-      stroke: (left: 3pt + color, rest: 0.5pt + rgb("#e5e7eb")),
+      stroke: (left: 3pt + ink(color), rest: 0.5pt + c-code-edge),
       radius: (right: 4pt),
       inset: (left: pad-l, right: pad-r, top: if clash { 15pt } else { 9pt }, bottom: 9pt),
       above: 10pt,
@@ -240,21 +278,21 @@
         box(fill: accent, radius: 3pt, inset: (x: 7pt, y: 5pt), text(fill: white, weight: "bold", size: 13pt, counter(heading).display("1")))
         h(8pt)
       }
-      #text(size: 17pt, weight: "bold", fill: rgb("#111827"), it.body)
+      #text(size: 17pt, weight: "bold", fill: c-heading, it.body)
       #v(-6pt)
-      #line(length: 100%, stroke: 1.2pt + accent.lighten(40%))
+      #line(length: 100%, stroke: 1.2pt + tint(accent, 40%))
     ]
   }
   show heading.where(level: 2): it => block(above: 15pt, below: 8pt, breakable: false)[
-    #text(size: 12.5pt, weight: "bold", fill: accent.darken(10%))[#counter(heading).display(it.numbering) #h(4pt) #it.body]
+    #text(size: 12.5pt, weight: "bold", fill: ink(accent, amount: 10%))[#counter(heading).display(it.numbering) #h(4pt) #it.body]
   ]
-  show heading.where(level: 3): it => block(above: 12pt, below: 6pt, text(size: 10.5pt, weight: "bold", it.body))
+  show heading.where(level: 3): it => block(above: 12pt, below: 6pt, text(size: 10.5pt, weight: "bold", fill: c-heading, it.body))
 
   // ---- tables ----
   set table(
-    stroke: 0.5pt + rgb("#d1d5db"),
+    stroke: 0.5pt + c-rule,
     inset: (x: 7pt, y: 6pt),
-    fill: (_, y) => if y == 0 { accent.lighten(86%) } else if calc.even(y) { rgb("#fafafa") },
+    fill: (_, y) => if y == 0 { tint(accent, 86%) } else if calc.even(y) { c-zebra },
   )
   show table.cell.where(y: 0): set text(font: sans, weight: "bold", size: 9pt)
   show table: set par(justify: false)

@@ -193,7 +193,7 @@ console.log(typeof(true))    // boolean
 
 = Strings vs numbers: `prompt()`, `parseInt()`, `parseFloat()`
 
-#text(fill: c-trap, weight: "bold")[This was your biggest gap in the probe. Read this section twice.]
+#text(fill: ink(c-trap), weight: "bold")[This was your biggest gap in the probe. Read this section twice.]
 
 == `prompt()` *always* returns a string
 

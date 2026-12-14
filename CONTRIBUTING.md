@@ -88,7 +88,11 @@ const x = 5
 ./scripts/build-guides.sh                # or everything
 ```
 
-Use `typst watch guides/src/04-forms.typ guides/04-forms.pdf --root guides/src` to rebuild live as you type. "unknown font family" warnings are harmless: they only mean a fallback font was used.
+The script builds two PDFs: `guides/04-forms.pdf` and a dark-mode copy in `guides/dark/04-forms.pdf`. Commit both.
+
+Use `typst watch guides/src/04-forms.typ guides/04-forms.pdf --root guides/src` to rebuild live as you type (add `--input theme=dark` to watch the dark version). "unknown font family" warnings are harmless: they only mean a fallback font was used.
+
+**Colours in a guide:** the template's helpers (callouts, code, tables, `flow`, `compare`) handle dark mode for you. If you draw something with your own colours, wrap them in `pick(light, dark)`, e.g. `fill: pick(rgb("#dcfce7"), rgb("#1f3527"))`, and use `ink(c-key)` instead of `c-key` for accent-coloured text, so it stays readable on the dark page.
 
 ### 4. Link it
 
@@ -99,7 +103,7 @@ pdfinfo guides/04-forms.pdf | grep Pages     # page count (or check your PDF vie
 grep -o '#q\[' guides/src/04-forms.typ | wc -l   # self-test questions
 ```
 
-Commit both the `.typ` source **and** the rebuilt `.pdf`, so people can read the guide without installing anything.
+Commit both the `.typ` source **and** the rebuilt PDFs (light and dark), so people can read the guide without installing anything.
 
 ---
 

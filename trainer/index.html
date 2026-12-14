@@ -462,7 +462,9 @@ const allItems = (tab) => [].concat(...ITEM_KEYS.map((k) => bankOf(tab)[k] || []
 /* every runnable problem in every bank, by id (for __runTestsFor and the self-test) */
 const allProblems = () => [].concat(...TABS.map((t) => [...bankOf(t).code, ...bankOf(t).build, ...bankOf(t).mock.flatMap((m) => m.coding)]));
 const isMarkup = (p) => p.lang === "html" || p.lang === "css";
-const guideUrl = (file) => `../guides/${file}.pdf`;
+/* the guides come in light and dark; open the one that matches the trainer's theme */
+const pageIsDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const guideUrl = (file) => `../guides/${pageIsDark() ? "dark/" : ""}${file}.pdf`;
 
 /* ------------------------------------------------------------------ state */
 const KEY = "wpp-js-trainer:v1"; // localStorage key (kept from the single-unit trainer so old progress carries over); progress stays in this browser only
@@ -1336,7 +1338,7 @@ function renderNav() {
     lb.append(h("a", { href: href(r.tab, l.key), "aria-current": r.level === l.key ? "page" : null }, `${l.n} ${l.name}`));
   }
   const facts = h("div", { class: "facts" });
-  for (const [file, label] of b.guides || []) facts.append(h("a", { href: guideUrl(file), target: "_blank", rel: "noopener" }, "📄 " + label));
+  for (const [file, label] of b.guides || []) facts.append(h("a", { href: guideUrl(file), "data-guide": file, target: "_blank", rel: "noopener" }, "📄 " + label));
   for (const [k, v] of (b.format || []).slice(0, 2)) facts.append(h("span", null, h("b", null, k), " · " + v));
   facts.append(h("a", { href: "../#study-guides" }, "← All study guides"));
   rail.append(h("div", { class: "rail-h" }, h("span", { class: "k" }, "Unit"), h("span", { class: "t" }, b.tab)), toc, facts);
@@ -1398,7 +1400,7 @@ function renderTabHome(wrap, tab) {
   const card = h("dl", { class: "exam-card" }, h("div", { class: "h" }, h("span", null, "Test format"), h("span", { class: "muted small" }, b.tab)));
   for (const [k, v] of b.format || []) card.append(h("dt", null, k), h("dd", null, v));
   const guides = h("div", { class: "guides-row" });
-  for (const [file, label] of b.guides || []) guides.append(h("a", { class: "guide-link", href: guideUrl(file), target: "_blank", rel: "noopener" }, h("span", { class: "gn" }, file.slice(0, 2)), label));
+  for (const [file, label] of b.guides || []) guides.append(h("a", { class: "guide-link", href: guideUrl(file), "data-guide": file, target: "_blank", rel: "noopener" }, h("span", { class: "gn" }, file.slice(0, 2)), label));
   wrap.append(h("section", { class: "hero" },
     h("div", null, h("div", { class: "kicker" }, b.tab + " · trainer"), h("h1", null, b.title), h("p", null, b.blurb || ""), h("div", { style: "margin-top:16px" }, guides)),
     card));
@@ -1974,10 +1976,11 @@ function start(data) {
   /* light / dark toggle (defaults to the system setting) */
   const themeBtn = document.getElementById("app-theme");
   const applyTheme = (t) => { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); };
-  const isDark = () => (document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  const isDark = pageIsDark;
+  const relinkGuides = () => document.querySelectorAll("a[data-guide]").forEach((a) => { a.href = guideUrl(a.dataset.guide); });
   try { applyTheme(localStorage.getItem(THEME_KEY)); } catch (e) { /* storage unavailable */ }
   themeBtn.textContent = isDark() ? "☀" : "☾";
-  themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; applyTheme(t); themeBtn.textContent = t === "dark" ? "☀" : "☾"; try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ } });
+  themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; applyTheme(t); relinkGuides(); themeBtn.textContent = t === "dark" ? "☀" : "☾"; try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignore */ } });
   render();
   /* headless check: open index.html?selftest to get the __selfTest() report in <pre id="selftest"> */
   if (/[?&]selftest\b/.test(location.search)) document.body.append(h("pre", { id: "selftest" }, JSON.stringify(window.__selfTest(), null, 1)));

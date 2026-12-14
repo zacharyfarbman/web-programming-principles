@@ -20,19 +20,19 @@
     else if mode == "space-between" { it.join(h(1fr)) }
     else if mode == "space-around" { h(0.5fr) + it.join(h(1fr)) + h(0.5fr) }
     else if mode == "space-evenly" { h(1fr) + it.join(h(1fr)) + h(1fr) }
-  block(width: 100%, stroke: (paint: rgb("#9ca3af"), dash: "dashed"), inset: 5pt, radius: 3pt, above: 3pt, below: 3pt)[
+  block(width: 100%, stroke: (paint: pick(rgb("#9ca3af"), rgb("#6f6d61")), dash: "dashed"), inset: 5pt, radius: 3pt, above: 3pt, below: 3pt)[
     #set par(justify: false)
     #body
   ]
 }
 #let jc-demo(mode, note) = grid(
   columns: (150pt, 1fr), column-gutter: 10pt, align: horizon,
-  [#raw("justify-content:" + mode + ";", lang: "css") \ #text(size: 8pt, fill: rgb("#6b7280"), note)],
+  [#raw("justify-content:" + mode + ";", lang: "css") \ #text(size: 8pt, fill: c-muted, note)],
   flexrow(mode),
 )
 #let ai-demo(where, label) = [
   #align(center, raw(label, lang: "css"))
-  #block(stroke: (paint: rgb("#9ca3af"), dash: "dashed"), radius: 3pt, inset: 4pt, width: 100%, above: 4pt,
+  #block(stroke: (paint: pick(rgb("#9ca3af"), rgb("#6f6d61")), dash: "dashed"), radius: 3pt, inset: 4pt, width: 100%, above: 4pt,
     align(center, grid(columns: (28pt, 28pt, 28pt), rows: 54pt, column-gutter: 4pt, align: where, fitem(1, h: 14pt), fitem(2, h: 22pt), fitem(3, h: 14pt))))
 ]
 
@@ -229,17 +229,17 @@ img {
 
 Every element is a box with *four layers*, from the inside out:
 
-#align(center, block(width: 85%, fill: rgb("#fef3c7"), stroke: (paint: rgb("#b45309"), dash: "dashed"), inset: 10pt, radius: 3pt)[
+#align(center, block(width: 85%, fill: pick(rgb("#fef3c7"), rgb("#3a3018")), stroke: (paint: pick(rgb("#b45309"), rgb("#d9a352")), dash: "dashed"), inset: 10pt, radius: 3pt)[
   #set par(justify: false)
-  #text(font: sans, size: 8pt, weight: "bold", fill: rgb("#92400e"))[MARGIN: space *outside* the border, between this element and its neighbours]
-  #block(stroke: 4pt + rgb("#374151"), width: 100%, above: 6pt)[
-    #block(fill: rgb("#dcfce7"), inset: 10pt, width: 100%, above: 0pt)[
-      #text(font: sans, size: 8pt, weight: "bold", fill: rgb("#166534"))[PADDING: space *inside* the border, between the border and the content]
-      #block(fill: rgb("#dbeafe"), inset: 12pt, width: 100%, above: 6pt, align(center, text(font: sans, size: 9pt, weight: "bold", fill: rgb("#1e40af"))[CONTENT (text, image…)]))
+  #text(font: sans, size: 8pt, weight: "bold", fill: pick(rgb("#92400e"), rgb("#f0c680")))[MARGIN: space *outside* the border, between this element and its neighbours]
+  #block(stroke: 4pt + pick(rgb("#374151"), rgb("#b9b5a5")), width: 100%, above: 6pt)[
+    #block(fill: pick(rgb("#dcfce7"), rgb("#1f3527")), inset: 10pt, width: 100%, above: 0pt)[
+      #text(font: sans, size: 8pt, weight: "bold", fill: pick(rgb("#166534"), rgb("#a9d9b6")))[PADDING: space *inside* the border, between the border and the content]
+      #block(fill: pick(rgb("#dbeafe"), rgb("#1f2c3d")), inset: 12pt, width: 100%, above: 6pt, align(center, text(font: sans, size: 9pt, weight: "bold", fill: pick(rgb("#1e40af"), rgb("#b9d7e8")))[CONTENT (text, image…)]))
     ]
   ]
   #v(-4pt)
-  #align(right, text(font: sans, size: 7.5pt, fill: rgb("#374151"))[▲ the dark line is the BORDER])
+  #align(right, text(font: sans, size: 7.5pt, fill: pick(rgb("#374151"), c-muted))[▲ the #pick("dark", "light") line is the BORDER])
 ])
 
 == Margin and padding shorthand
