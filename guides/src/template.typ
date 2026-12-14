@@ -48,7 +48,7 @@
 // ---------------------------------------------------------------------
 #let callout(title, color, body) = block(
   width: 100%,
-  breakable: true,
+  breakable: false,
   fill: color.lighten(92%),
   stroke: (left: 3pt + color),
   inset: (x: 12pt, y: 9pt),
@@ -86,7 +86,7 @@
     let n = qn.get().first()
     answers.update(a => a + ((n, question, answer),))
     set par(justify: false)
-    block(breakable: true, below: 11pt, grid(
+    block(breakable: false, below: 11pt, grid(
       columns: (24pt, 1fr),
       column-gutter: 4pt,
       text(font: sans, weight: "bold", fill: c-mem)[Q#n],
@@ -97,7 +97,7 @@
 
 #let selftest(body) = block(
   width: 100%,
-  breakable: true,
+  breakable: false,   // keep the header with its questions
   stroke: 1pt + c-mem.lighten(55%),
   radius: 6pt,
   inset: (x: 13pt, y: 11pt),
@@ -120,7 +120,7 @@
   set par(justify: false)
   context {
     for (n, question, answer) in answers.final() {
-      block(breakable: true, below: 13pt, grid(
+      block(breakable: false, below: 13pt, grid(
         columns: (26pt, 1fr),
         column-gutter: 4pt,
         text(font: sans, weight: "bold", fill: c-mem)[Q#n],
@@ -184,32 +184,51 @@
 
   // ---- code ----
   show raw: set text(font: mono, ligatures: false, features: (calt: 0))
-  show raw.where(block: false): it => box(
+  // inline code: a highlight rather than a box, so a long snippet can wrap
+  // at its spaces instead of running past the edge of a table cell
+  show raw.where(block: false): it => highlight(
     fill: rgb("#eef1f4"),
-    inset: (x: 3pt),
-    outset: (y: 2.5pt),
+    top-edge: "ascender",
+    bottom-edge: "descender",
+    extent: 0.5pt,
     radius: 2pt,
-    text(size: 0.9em, it),
+    // narrow no-break spaces pad the code without adding a line-break point
+    [\u{202F}#text(size: 0.9em, it)\u{202F}],
   )
-  show raw.where(block: true): it => {
+  // Code blocks stay on one page (a block split across a page break reads as
+  // text cut off at the bottom), unless they are too long to fit anyway.
+  // A block whose longest line is too wide is set a little smaller instead of
+  // wrapping mid-attribute; past the minimum size it wraps as usual.
+  show raw.where(block: true): it => layout(region => {
     let lang = if it.lang == none { "" } else { it.lang }
     let (label, color) = lang-info.at(lang, default: ("CODE", rgb("#6b7280")))
+    let tag = text(font: sans, size: 6.5pt, weight: "bold", fill: color, tracking: 0.6pt, label)
+    let (pad-l, pad-r) = (11pt, 10pt)
+    let room = region.width - pad-l - pad-r
+    let base = 8.6pt
+    let natural(body) = measure({ set text(size: base); body }).width
+    let widest = natural(it)
+    let size = calc.max(7pt, calc.min(base, base * (room / calc.max(widest, 1pt))))
+    // first line runs under the language tag? then give the tag its own strip
+    let first = it.lines.at(0, default: none)
+    let first-w = if first == none { 0pt } else { natural(first) * (size / base) }
+    let clash = first-w > room - measure(tag).width - 8pt
     block(
       width: 100%,
-      breakable: true,
+      breakable: it.lines.len() > 45,
       fill: c-code-bg,
       stroke: (left: 3pt + color, rest: 0.5pt + rgb("#e5e7eb")),
       radius: (right: 4pt),
-      inset: (left: 11pt, right: 10pt, top: 9pt, bottom: 9pt),
+      inset: (left: pad-l, right: pad-r, top: if clash { 15pt } else { 9pt }, bottom: 9pt),
       above: 10pt,
       below: 10pt,
     )[
-      #place(top + right, dx: 4pt, dy: -6pt, text(font: sans, size: 6.5pt, weight: "bold", fill: color, tracking: 0.6pt, label))
-      #set text(size: 8.6pt)
+      #place(top + right, dx: 4pt, dy: if clash { -11pt } else { -6pt }, tag)
+      #set text(size: size)
       #set par(justify: false, leading: 0.55em)
       #it
     ]
-  }
+  })
 
   // ---- headings ----
   set heading(numbering: "1.1")
