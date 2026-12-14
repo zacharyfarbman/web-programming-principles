@@ -774,13 +774,16 @@ document.querySelector("#btnShirts").addEventListener("click", getShirts)
 
 == Reading input
 
+#[
+#set text(size: 9.5pt)
 #table(
-  columns: (auto, auto, auto),
+  columns: (auto, auto, 1fr),
   table.header[HTML element][JavaScript][You get a…],
   [`<input type="text" id="txtName"/>`], [`document.querySelector("#txtName").value`], [*string*],
   [`<input type="checkbox" id="cbAgree"/>`], [`document.querySelector("#cbAgree").checked`], [*boolean*],
   [`<select id="selOp">`], [`document.querySelector("#selOp").value`], [*string* (the chosen option's text)],
 )
+]
 
 ```js
 const name = document.querySelector("#txtName").value              // "Amy"
